@@ -166,6 +166,31 @@ async function removeProgrammeNameCompanion(store: MemoryObjectStore, programmeR
   return { descriptorKey, descriptorBytes: descriptorBytes!, graphKeys };
 }
 
+test("legacy shared Guides metadata does not block standalone publication", async () => {
+  const store = new MemoryObjectStore(), upstream = new FixedPublicUpstream();
+  const options = { store, fetchImpl: upstream.fetch, now: () => new Date("2026-10-01T12:00:00Z") };
+  await runPublisher(options);
+  const stored = store.objects.get(PUBLIC_EPG_PUBLISHER_STATE_KEY)!;
+  const state = JSON.parse(new TextDecoder().decode(stored.value));
+  const guides = state.metadata["iptv-org:channels"];
+  const snapshot = { metadata: { ...state.metadata, "iptv-org:guides": guides }, sources: state.sources };
+  for (const metadata of [
+    { ...snapshot.metadata, "iptv-org:unexpected": guides },
+    { ...snapshot.metadata, "iptv-org:guides": { ...guides, sourceRevision: "bad" } }
+  ]) {
+    store.objects.set(PUBLIC_EPG_PUBLISHER_STATE_KEY, { ...stored,
+      value: jsonBytes({ ...state, metadata: snapshot.metadata, previousStates: [{ ...snapshot, metadata }] }) });
+    await assert.rejects(runPublisher(options), /publisher_state_invalid/);
+  }
+  store.objects.set(PUBLIC_EPG_PUBLISHER_STATE_KEY, { ...stored,
+    value: jsonBytes({ ...state, metadata: snapshot.metadata, previousStates: [snapshot] }) });
+  const result = await runPublisher(options);
+  assert.equal(result.published, false, "same inputs must preserve the current publication");
+  const next = JSON.parse(new TextDecoder().decode((await store.get(PUBLIC_EPG_PUBLISHER_STATE_KEY))!));
+  assert.equal(next.metadata["iptv-org:guides"], undefined, "do not promote the old key to current metadata");
+  assert.deepEqual(next.previousStates[0].metadata["iptv-org:guides"], guides, "retain the prior artifact reference");
+});
+
 test("first publish emits bounded canonical artifacts; unchanged sources keep pointer stable", async () => {
   const store = new MemoryObjectStore();
   store.immutablePutDelayForKey = (key) => key.startsWith("public-epg/v1/") ? 2 : 0;

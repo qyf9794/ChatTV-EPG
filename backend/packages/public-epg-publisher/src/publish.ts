@@ -771,8 +771,13 @@ function validPublisherSnapshot(value: unknown): value is PublisherStateSnapshot
     || !(value.taxonomyInputDigest === undefined || typeof value.taxonomyInputDigest === "string" && HEX.test(value.taxonomyInputDigest))
     || !(value.indexStats === undefined || validIndexStats(value.indexStats))) return false;
   for (const [id, metadata] of Object.entries(value.metadata)) {
-    const source = [...publicMetadataSources, publicLogoMetadataSource].find((item) => item.id === id);
-    if (!source || !validCachedMetadata(metadata)) return false;
+    // The upstream publisher can write Guides metadata into the shared v1
+    // checkpoint. Accept that one cache entry for compatibility and retention,
+    // without adding it to this publisher's input roster.
+    const known = id === "iptv-org:guides"
+      || publicMetadataSources.some((source) => source.id === id)
+      || publicLogoMetadataSource.id === id;
+    if (!known || !validCachedMetadata(metadata)) return false;
   }
   for (const [id, sourceValue] of Object.entries(value.sources)) {
     const source = publicEpgSources.find((item) => item.id === id);
