@@ -46,3 +46,32 @@ Run `pnpm --filter @vocaltv/public-epg-publisher run dry-run-local` for a bounde
 - PR builds receive **no secrets**. Do not merge untrusted workflow/code changes with write credentials in place. Protect the default branch and restrict maintainers.
 
 This separation prevents the 12-hour publisher from consuming GitHub-hosted **private-repository** Actions minutes, using a standard runner in a public repository.
+
+## Supplement renewal (v3, v4, v5)
+
+The existing 18-source workflow and its v1 output remain unchanged. The
+independent `public-epg-supplement-renew.yml` workflow runs the scheduled
+public-only collector and publisher from `supplement/`, based on the
+reviewed app-side publisher as of its 2026-12-18 release. The separate
+workspace and lockfile preserve the v1 publisher and its artwork fixes.
+Keep the allowlisted schedules and contracts synchronized deliberately;
+do not copy the app, account services, private subscriptions, environment
+files, credentials, or runtime caches into this repository.
+
+- The checked-in roster and pinned public adapters define scope. Collection
+  never receives production credentials. Only the validated projection
+  travels between the jobs; raw responses, provider sessions and caches
+  are not uploaded as artifacts. The minimum projection expires after one day.
+- Run the tests with `pnpm --dir supplement/backend typecheck` and
+  `pnpm --dir supplement/backend test`. CI also runs both credential-free
+  Python suites and the collector tests. Manual staging defaults to
+  `stage-only` and never writes R2.
+- For production, the workflow reads the existing R2 publisher secrets from
+  the default branch only. During the first manual v5 release, both audited
+  Italy editions must have schedules before production writes. The regular
+  schedule tolerates a missing provider without substituting another one.
+- Keep `PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED` unset until the first
+  manually published v3/v4/v5 manifests and both exact Italy programme
+  entries are verified. Disable the former app-repository schedule before
+  setting this variable to `true`. This keeps one scheduled writer. All
+  published namespaces, client URLs and fallback behavior are unchanged.

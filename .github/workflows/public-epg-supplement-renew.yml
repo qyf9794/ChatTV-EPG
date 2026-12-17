@@ -1,0 +1,269 @@
+name: Public EPG supplement renewal
+
+on:
+  schedule:
+    - cron: "7 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      publish_snapshot:
+        description: Publish validated snapshots after collection
+        type: choice
+        options: [stage-only, publish]
+        default: stage-only
+      provider_editions_v5:
+        description: Also collect and publish the isolated provider-edition snapshot
+        type: boolean
+        default: false
+      cache_only:
+        description: Rebuild from verified cached evidence without provider requests
+        type: boolean
+        default: false
+      seed_cache_key:
+        description: Optional earlier public collector cache to merge with the latest cache
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-epg-grabber-pilot
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: supplement
+
+jobs:
+  collect:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name != 'schedule' || vars.PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify automatic renewal contracts offline
+        run: |
+          python3 scripts/test_public_epg_renewal.py
+          python3 scripts/test_local_epg_bulk_receipts.py
+          node --test backend/tools/public-epg-grabber-pilot/*.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          ref: 3feb97ea3c6b1d5e8eaee468e55ff29392c74269
+          path: .pilot-upstream
+          persist-credentials: false
+      - name: Install audited adapter dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: .pilot-upstream
+      - name: Verify pinned provider markets without upstream requests
+        env:
+          VOCALTV_EPG_TEST_UPSTREAM_DIR: ${{ github.workspace }}/.pilot-upstream
+        run: node --test --test-name-pattern="pinned EPGGrabber mock" backend/tools/public-epg-grabber-pilot/supplement-runner.test.mjs
+      - name: Restore shared collector cache and cooldowns
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/epg-auto/cache
+          key: public-epg-auto-v4-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            public-epg-auto-v4-${{ runner.os }}-
+      - name: Preserve latest state before optional recovery
+        if: inputs.seed_cache_key != ''
+        env:
+          SEED_CACHE_KEY: ${{ inputs.seed_cache_key }}
+        run: |
+          [[ "$SEED_CACHE_KEY" =~ ^public-epg-auto-v4-Linux-[0-9]+-[0-9]+$ ]]
+          test -f "$RUNNER_TEMP/epg-auto/cache/core.json"
+          mkdir -p "$RUNNER_TEMP/epg-auto/latest"
+          cp -R "$RUNNER_TEMP/epg-auto/cache/." "$RUNNER_TEMP/epg-auto/latest/"
+      - name: Restore the exact earlier public cache
+        if: inputs.seed_cache_key != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/epg-auto/cache
+          key: ${{ inputs.seed_cache_key }}
+          fail-on-cache-miss: true
+      - name: Keep the latest extended-source state during recovery
+        if: inputs.seed_cache_key != ''
+        run: |
+          if [ -f "$RUNNER_TEMP/epg-auto/latest/extended.json" ]; then
+            cp "$RUNNER_TEMP/epg-auto/latest/extended.json" "$RUNNER_TEMP/epg-auto/cache/extended.json"
+          fi
+      - name: Seed first renewal from the existing v3 collector cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/public-epg-grabber/state.json
+          key: public-epg-grabber-v3-${{ runner.os }}-seed-${{ github.run_id }}
+          restore-keys: |
+            public-epg-grabber-v3-${{ runner.os }}-
+      - name: Collect bounded core sources once for v3 and v4
+        env:
+          CACHE_ONLY: ${{ inputs.cache_only || false }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/epg-auto/cache" "$RUNNER_TEMP/epg-auto/output"
+          if [ ! -f "$RUNNER_TEMP/epg-auto/cache/core.json" ] && [ -f "$RUNNER_TEMP/public-epg-grabber/state.json" ]; then
+            cp "$RUNNER_TEMP/public-epg-grabber/state.json" "$RUNNER_TEMP/epg-auto/cache/core.json"
+          fi
+          collector_args=(
+            --upstream-dir "$GITHUB_WORKSPACE/.pilot-upstream" \
+            --cache-file "$RUNNER_TEMP/epg-auto/cache/core.json" \
+            --report-file "$RUNNER_TEMP/epg-auto/output/core-report.json" \
+            --stage-file "$RUNNER_TEMP/epg-auto/output/core-stage.json" \
+            --mode priority --rolling-window
+          )
+          if [ -f "$RUNNER_TEMP/epg-auto/latest/core.json" ]; then
+            collector_args+=(--seed-cache-file "$RUNNER_TEMP/epg-auto/latest/core.json")
+          fi
+          if [ "$CACHE_ONLY" = "true" ]; then
+            collector_args+=(--cache-only)
+          fi
+          node backend/tools/public-epg-grabber-pilot/supplement-runner.mjs "${collector_args[@]}" > /dev/null
+      - name: Grab only fixed-roster extended snapshot gaps
+        env:
+          CACHE_ONLY: ${{ inputs.cache_only || false }}
+        run: |
+          extension_args=(
+            --upstream "$GITHUB_WORKSPACE/.pilot-upstream"
+            --core-stage "$RUNNER_TEMP/epg-auto/output/core-stage.json"
+            --cache-dir "$RUNNER_TEMP/epg-auto/cache"
+            --output-dir "$RUNNER_TEMP/epg-auto/output"
+          )
+          if [ "$CACHE_ONLY" = "true" ]; then
+            extension_args+=(--cache-only)
+          fi
+          python3 scripts/renew_public_epg_v4.py "${extension_args[@]}"
+      - uses: pnpm/action-setup@v4
+        if: (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) && inputs.cache_only != true
+        with:
+          version: 9.12.2
+      - name: Collect fixed public Italy provider schedules
+        if: (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) && inputs.cache_only != true
+        working-directory: supplement/backend
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts --filter @vocaltv/public-epg-publisher...
+          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-provider-editions.ts \
+            "$RUNNER_TEMP/epg-auto/output/rakuten-it.json" rakuten || echo 'Rakuten unavailable; retain other providers'
+          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-provider-editions.ts \
+            "$RUNNER_TEMP/epg-auto/output/pluto-it.json" pluto \
+            "$GITHUB_WORKSPACE/supplement/backend/tools/public-epg-grabber-pilot/priority-candidates.json" || echo 'Pluto Italy unavailable; retain other providers'
+      - name: Preserve cache and cooldowns
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/epg-auto/cache
+          key: public-epg-auto-v4-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep bounded public stage artifacts
+        if: success() && (github.event_name == 'schedule' || inputs.publish_snapshot == 'publish')
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-epg-auto-v4-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/epg-auto/output/stage.json
+            ${{ runner.temp }}/epg-auto/output/roster.json
+            ${{ runner.temp }}/epg-auto/output/released-v3-stage.json
+            ${{ runner.temp }}/epg-auto/output/pluto-it.json
+            ${{ runner.temp }}/epg-auto/output/rakuten-it.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: collect
+    concurrency:
+      group: public-epg-expanded-v4
+      cancel-in-progress: false
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      ((github.event_name == 'schedule' && vars.PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED == 'true') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish_snapshot == 'publish'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-epg-auto-v4-${{ github.run_id }}
+          path: ${{ runner.temp }}/epg-auto/output
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: supplement/backend/pnpm-lock.yaml
+      - name: Install publisher without production credentials
+        run: pnpm install --frozen-lockfile --filter @vocaltv/public-epg-publisher...
+        working-directory: supplement/backend
+      - name: Validate all requested programme graphs before credentials
+        working-directory: supplement/backend/packages/public-epg-publisher
+        env:
+          VALIDATE_PROVIDER_EDITIONS_V5: ${{ github.event_name == 'schedule' || inputs.provider_editions_v5 == true }}
+          REQUIRE_ITALY_EDITION_RECEIPTS: ${{ github.event_name == 'workflow_dispatch' && inputs.provider_editions_v5 == true && inputs.cache_only != true }}
+        run: >-
+          pnpm exec tsx --eval 'import { existsSync, readFileSync } from "node:fs";
+          import { prepareSupplementXML } from "./src/supplement-publish.ts";
+          const root = process.env.RUNNER_TEMP + "/epg-auto/output/";
+          const now = Date.now();
+          const readOptional = (file) => existsSync(root + file) ? readFileSync(root + file) : undefined;
+          const expanded = { stageBytes: readFileSync(root + "stage.json"), rosterBytes: readFileSync(root + "roster.json") };
+          const results = { v3: prepareSupplementXML({ stageBytes: readFileSync(root + "released-v3-stage.json"),
+            rosterBytes: readFileSync("../../tools/public-epg-grabber-pilot/priority-candidates.json") }, "v3", now).xmlBudgetAdjustments,
+            v4: prepareSupplementXML(expanded, "v4", now).xmlBudgetAdjustments };
+          if (process.env.VALIDATE_PROVIDER_EDITIONS_V5 === "true") {
+            const rakutenStageBytes = readOptional("rakuten-it.json"), plutoItalyStageBytes = readOptional("pluto-it.json");
+            if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true" && (!rakutenStageBytes || !plutoItalyStageBytes))
+              throw new Error("required_public_edition_receipt_missing");
+            const v5 = prepareSupplementXML({ ...expanded, rakutenStageBytes, plutoItalyStageBytes }, "v5", now);
+            if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true") {
+              for (const [provider, edition] of [["pluto.tv", "62e7fa5ab5062e0007dcf97d"], ["rakuten.tv", "bbc-series-it"]]) {
+                const xml = v5.xmlBySource.get("iptv-org:grabber:" + provider);
+                if (!xml || !new TextDecoder().decode(xml).includes("<programme channel=\"" + "source-local:" + provider + ":it:" + edition + "\""))
+                  throw new Error("required_public_edition_airings_missing:" + provider);
+              }
+            }
+            results.v5 = v5.xmlBudgetAdjustments;
+          }
+          console.log(JSON.stringify({ allRequestedStagesValid: true, xmlBudgetAdjustments: results }));'
+      - name: Publish isolated expanded v4 and compatible v3 snapshots
+        working-directory: supplement/backend
+        run: |
+          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
+            --stage-file "$RUNNER_TEMP/epg-auto/output/stage.json" \
+            --extended-v4-roster "$RUNNER_TEMP/epg-auto/output/roster.json"
+          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
+            --stage-file "$RUNNER_TEMP/epg-auto/output/released-v3-stage.json"
+        env:
+          EPG_PUBLISHER_R2_ACCOUNT_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCOUNT_ID }}
+          EPG_PUBLISHER_R2_BUCKET: ${{ secrets.EPG_PUBLISHER_R2_BUCKET }}
+          EPG_PUBLISHER_R2_ACCESS_KEY_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCESS_KEY_ID }}
+          EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
+
+      - name: Publish isolated v5 provider editions
+        if: github.event_name == 'schedule' || inputs.provider_editions_v5 == true
+        working-directory: supplement/backend
+        run: |
+          args=(
+            --stage-file "$RUNNER_TEMP/epg-auto/output/stage.json"
+            --extended-v4-roster "$RUNNER_TEMP/epg-auto/output/roster.json"
+            --provider-editions-v5
+          )
+          if [ -f "$RUNNER_TEMP/epg-auto/output/rakuten-it.json" ]; then
+            args+=(--rakuten-stage-file "$RUNNER_TEMP/epg-auto/output/rakuten-it.json")
+          fi
+          if [ -f "$RUNNER_TEMP/epg-auto/output/pluto-it.json" ]; then
+            args+=(--pluto-italy-stage-file "$RUNNER_TEMP/epg-auto/output/pluto-it.json")
+          fi
+          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts "${args[@]}"
+        env:
+          EPG_PUBLISHER_R2_ACCOUNT_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCOUNT_ID }}
+          EPG_PUBLISHER_R2_BUCKET: ${{ secrets.EPG_PUBLISHER_R2_BUCKET }}
+          EPG_PUBLISHER_R2_ACCESS_KEY_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCESS_KEY_ID }}
+          EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
