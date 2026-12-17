@@ -110,7 +110,7 @@ const REQUEST_TIMEOUT_MS = 45_000;
 const LEASE_TTL_MS = 30 * 60 * 1000;
 const RETENTION_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const MAX_RUN_OBJECT_CACHE_BYTES = 128 * 1024 * 1024;
-const INDEX_GENERATOR_VERSION = 8;
+const INDEX_GENERATOR_VERSION = 9;
 const SOURCE_INDEX_SCHEMA_VERSION = 2;
 // Bump only when public channel metadata projections or metadata matching/index rules change.
 // Keep this separate from the EPG index generator so schedule changes do not invalidate metadata.
@@ -1064,14 +1064,6 @@ async function storedIndex(
   now: string,
   onProgrammeProgress?: (programmesParsed: number) => void
 ): Promise<{ index: GeneratedSourceIndex; state: CachedSource; parsed: boolean }> {
-  if (previous && previous.sourceRevision === sourceRevision) {
-    const index = await loadSourceIndex(store, source, previous);
-    return {
-      index,
-      state: previous,
-      parsed: false
-    };
-  }
   const fixedSource: FixedEpgSource & { priority: number } = {
     id: source.id,
     publicURL: source.publicURL,
@@ -1090,7 +1082,7 @@ async function storedIndex(
       indexRef,
       etag: null,
       lastModified: null,
-      lastGoodAt: now
+      lastGoodAt: previous?.sourceRevision === sourceRevision ? previous.lastGoodAt : now
     },
     parsed: true
   };

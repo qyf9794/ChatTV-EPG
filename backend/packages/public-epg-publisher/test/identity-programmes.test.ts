@@ -517,3 +517,37 @@ test("public seed IDs use the candidate contract limit and never truncate distin
   assert.deepEqual(seeds.map((seed) => seed.identity.feedID), [null, accepted]);
   assert.ok(buildMetadataNameIndex(seeds).every((entry) => entry.candidates.every(validPublicChannelCandidate)));
 });
+
+test("publishes only the best safe direct XMLTV programme image in the verified shard", async () => {
+  const store = new MemoryObjectStore();
+  const xml = `<tv><channel id="news@en"><display-name>News English</display-name><icon src="https://example.org/channel.svg"/></channel>
+    <programme start="20261001110000 +0000" stop="20261001113000 +0000" channel="news@en">
+      <title>Italian programme</title><rating><icon src="https://example.org/rating.svg"/></rating>
+      <icon src="https://example.org/generic.jpg"/>
+      <image type="poster">https://example.org/portrait.jpg</image>
+      <image type="poster">https://example.org/second-poster.jpg</image>
+    </programme>
+    <programme start="20261001113000 +0000" stop="20261001120000 +0000" channel="news@en">
+      <title>Icon fallback</title>
+      <image type="poster">https://example.org/private.jpg?token=do-not-publish</image>
+      <icon src="https://name:secret@example.org/private.jpg"/>
+      <icon src="https://example.org/promo.jpg#fragment"/>
+      <image type="banner">https://example.org/banner.jpg</image>
+      <image type="poster"><unexpected/>https://example.org/nested.jpg</image>
+      <icon src="https://example.org/fallback.jpg"/>
+    </programme>
+    <programme start="20261001120000 +0000" stop="20261001123000 +0000" channel="news@en">
+      <title>No artwork</title><credits><icon src="https://example.org/credit.jpg"/></credits>
+      <icon src="http://example.org/insecure.jpg"/><image type="poster">https://example.org/${"x".repeat(4096)}</image>
+    </programme></tv>`;
+  const index = await buildSourceIndex(store, { ...fixturePublicSource, publicURL: "https://example.org/guide.xml",
+    maximumCompressedBytes: 20_000, maximumDecompressedBytes: 20_000 }, new TextEncoder().encode(xml),
+  "a".repeat(64), buildChannelSeeds(channelsFixture, feedsFixture));
+  assert.equal(index.programmeCount, 3);
+  const part = index.entries[0]!.days[0]!.parts[0]!;
+  const published = gunzipSync(store.objects.get(part.key)!.value).toString("utf8");
+  assert.equal(sha256(new TextEncoder().encode(published)), part.xmlSha256);
+  assert.match(published, /<image type="poster">https:\/\/example\.org\/portrait\.jpg<\/image>/u);
+  assert.match(published, /<icon src="https:\/\/example\.org\/fallback\.jpg"\/>/u);
+  assert.doesNotMatch(published, /channel\.svg|rating\.svg|generic\.jpg|second-poster|do-not-publish|secret|fragment|banner\.jpg|nested\.jpg|credit\.jpg|insecure\.jpg|xxxx/u);
+});

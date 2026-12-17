@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   PUBLIC_EPG_CURRENT_KEY,
   PUBLIC_EPG_LIMITS,
+  PUBLIC_EPG_SCHEMA_VERSION,
   PUBLIC_EPG_METADATA_COMPACT_PREFIX,
   PUBLIC_EPG_PREFIX,
   PUBLIC_EPG_PUBLISHER_STATE_KEY,
@@ -26,7 +27,7 @@ import {
   type PublicTaxonomyPage
 } from "@vocaltv/public-epg-contract";
 import { nameRecords, readRoutedDirectory, readTaxonomyPostingPages, writeRoutedDirectory } from "../src/index-builder.js";
-import { getVerifiedJSON, jsonBytes, sha256 } from "../src/encoding.js";
+import { getVerifiedJSON, jsonBytes, sha256, stableJSON } from "../src/encoding.js";
 import type { GeneratedSourceIndex } from "../src/programmes.js";
 import type { NameEntryRecord } from "../src/identity.js";
 import {
@@ -38,7 +39,8 @@ import {
   validateMetadataNameEntries,
   type PublisherProgress
 } from "../src/publish.js";
-import { publicEpgSources } from "../src/sources.js";
+import { publicEpgSources, publicMetadataSources, publicLogoMetadataSource } from "../src/sources.js";
+import { PUBLIC_ACCESS_INDEX_VERSION } from "../src/streams.js";
 import { WIKIDATA_TV_CHANNEL_QUERY } from "../src/wikidata.js";
 import {
   categoriesFixture,
@@ -583,6 +585,39 @@ test("changed source reparses only that source and publishes a new logical revis
     state.previousStates?.[0]?.sources?.[publicEpgSources[0]!.id]?.sourceRevision,
     JSON.parse(new TextDecoder().decode(stateBytes!)).sources[publicEpgSources[0]!.id].sourceRevision
   );
+});
+
+test("artwork generator migration rebuilds all prior source indexes for 304, same-body 200 and last-good", async () => {
+  const store = new MemoryObjectStore();
+  const upstream = new FixedPublicUpstream();
+  await runPublisher({ store, fetchImpl: upstream.fetch, now: () => new Date("2026-10-01T12:00:00.000Z") });
+  const previous = await publishedObjects(store);
+  const state = JSON.parse(new TextDecoder().decode((await store.get(PUBLIC_EPG_PUBLISHER_STATE_KEY))!));
+  const cachedOnly = publicEpgSources[0]!;
+  const sameBody200 = publicEpgSources[1]!;
+  upstream.failingSourceIDs.add(cachedOnly.id);
+  state.sources[sameBody200.id].etag = null;
+  state.indexInputDigest = sha256(stableJSON({
+    schemaVersion: PUBLIC_EPG_SCHEMA_VERSION,
+    generatorVersion: 8,
+    accessIndexVersion: PUBLIC_ACCESS_INDEX_VERSION,
+    metadata: [...publicMetadataSources, ...(state.metadata[publicLogoMetadataSource.id] ? [publicLogoMetadataSource] : [])]
+      .map(({ id }) => [id, state.metadata[id]?.sourceRevision ?? null, state.metadata[id]?.bodyRef.sha256 ?? null]),
+    sources: publicEpgSources.map(({ id }) =>
+      [id, state.sources[id]?.sourceRevision ?? null, state.sources[id]?.indexRef.sha256 ?? null])
+  }));
+  assert.notEqual(state.indexInputDigest, previous.manifest.indexInputDigest);
+  await store.put(PUBLIC_EPG_PUBLISHER_STATE_KEY, jsonBytes(state),
+    { contentType: "application/json", cacheControl: "public, max-age=300" });
+
+  const updated = await runPublisher({ store, fetchImpl: upstream.fetch, now: () => new Date("2026-10-01T18:00:00.000Z") });
+  assert.equal(updated.parsedSources, 18);
+  assert.equal(updated.staleSources, 1);
+  assert.equal(updated.unavailableSources, 0);
+  const published = await publishedObjects(store);
+  const beforeSame = previous.manifest.sources.find(({ sourceID }) => sourceID === sameBody200.id);
+  const afterSame = published.manifest.sources.find(({ sourceID }) => sourceID === sameBody200.id);
+  assert.equal(afterSame?.lastGoodAt, beforeSame?.lastGoodAt, "unchanged bytes do not advance programme freshness");
 });
 
 test("metadata generator changes rebuild metadata-name roots with unchanged EPG inputs", async () => {
