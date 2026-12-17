@@ -67,7 +67,11 @@ function programmeMarkup(xmltvChannelID: string, item: XMLTVProgramme): string {
   const language = item.language ? ` lang="${xmlEscape(item.language)}"` : "";
   const description = item.description ? `<desc>${xmlEscape(item.description)}</desc>` : "";
   const categories = item.categories.map((category) => `<category>${xmlEscape(category)}</category>`).join("");
-  return `<programme start="${xmltvTimestamp(item.start)}" stop="${xmltvTimestamp(item.end)}" channel="${xmlEscape(xmltvChannelID)}"><title${language}>${xmlEscape(item.title)}</title>${description}${categories}</programme>`;
+  const image = item.artwork;
+  const artwork = !image ? "" : image.kind === "icon"
+    ? `<icon src="${xmlEscape(image.url)}"/>`
+    : `<image${image.kind === "image" ? "" : ` type="${image.kind}"`}>${xmlEscape(image.url)}</image>`;
+  return `<programme start="${xmltvTimestamp(item.start)}" stop="${xmltvTimestamp(item.end)}" channel="${xmlEscape(xmltvChannelID)}"><title${language}>${xmlEscape(item.title)}</title>${description}${categories}${artwork}</programme>`;
 }
 
 function programmeDedupKey(item: XMLTVProgramme): string {

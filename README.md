@@ -15,6 +15,12 @@ The private ChatTV repository remains the authoritative source of shared contrac
 
 This repository intentionally contains **no R2 credentials**, private APIs, or production .env files.
 
+Programme shards preserve at most one bounded, credential-free HTTPS image from
+the programme itself. A declared poster beats generic artwork; URLs with
+queries or fragments and images nested under credits or ratings are omitted.
+The publisher carries the image URL in XMLTV and does not fetch that image.
+
+
 ## Local verification
 
 Requirements: Node 24 and pnpm 9.12.2.

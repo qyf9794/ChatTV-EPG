@@ -10,6 +10,8 @@ export type FixedEpgSource = {
 };
 
 export type XMLTVChannel = { id: string; names: string[]; languages: string[] };
+type ProgrammeArtwork = { kind: "icon" | "image" | "poster" | "still" | "backdrop"; url: string };
+
 export type XMLTVProgramme = {
   xmltvChannelID: string;
   start: number;
@@ -18,6 +20,7 @@ export type XMLTVProgramme = {
   description: string | null;
   categories: string[];
   language: string | null;
+  artwork?: ProgrammeArtwork;
   deduplicationKey: string;
 };
 
@@ -67,23 +70,55 @@ export function boundedXMLTVBody(source: FixedEpgSource, body: Uint8Array): Uint
   return output;
 }
 
+// Publish only bounded direct programme artwork. URLs are carried as text,
+// never opened, and query strings can carry tokens, so do not publish them.
+const ARTWORK_LIMIT = 4096;
+function programmeArtworkURL(raw: string): string | null {
+  const value = raw.trim();
+  if (!/^https:\/\//iu.test(value) || /[\s\p{Cc}?#\\]/u.test(value)
+    || Buffer.byteLength(value) > ARTWORK_LIMIT) return null;
+  try {
+    const parsed = new URL(value);
+    const authority = value.slice("https://".length).split("/")[0]!;
+    return parsed.protocol === "https:" && parsed.hostname && !authority.includes("@") ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const artworkPriority: Record<ProgrammeArtwork["kind"], number> = {
+  icon: 1, image: 2, still: 2, backdrop: 2, poster: 3
+};
+
 export function parseXMLTV(bytes: Uint8Array, onProgramme: (programme: XMLTVProgramme) => void): Map<string, XMLTVChannel> {
   const channels = new Map<string, XMLTVChannel>();
   const parser = new SaxesParser({ xmlns: false });
   let currentChannel: XMLTVChannel | null = null;
   let currentProgramme: Omit<XMLTVProgramme, "deduplicationKey"> | null = null;
   let field: { name: string; language: string | null; value: string } | null = null;
+  let depth = 0;
+  let programmeDepth = 0;
+  let pendingImage: { kind: ProgrammeArtwork["kind"]; value: string; depth: number; invalid: boolean } | null = null;
+  const setArtwork = (kind: ProgrammeArtwork["kind"], raw: string) => {
+    if (!currentProgramme || (currentProgramme.artwork
+      && artworkPriority[currentProgramme.artwork.kind] >= artworkPriority[kind])) return;
+    const url = programmeArtworkURL(raw);
+    if (url) currentProgramme.artwork = { kind, url };
+  };
   let rootSeen = false;
   let programmeCount = 0;
   let error: Error | null = null;
 
   parser.on("opentag", (tag) => {
+    depth += 1;
+    if (pendingImage) pendingImage.invalid = true;
     const attrs = tag.attributes as Record<string, string>;
     if (tag.name === "tv") rootSeen = true;
     if (tag.name === "channel") {
       const id = xmltvChannelID(attrs.id);
       currentChannel = id ? (channels.get(id) ?? { id, names: [], languages: [] }) : null;
     } else if (tag.name === "programme") {
+      programmeDepth = depth;
       currentProgramme = {
         xmltvChannelID: xmltvChannelID(attrs.channel),
         start: parseXmltvDate(attrs.start ?? "") ?? Number.NaN,
@@ -93,6 +128,13 @@ export function parseXMLTV(bytes: Uint8Array, onProgramme: (programme: XMLTVProg
         categories: [],
         language: null
       };
+    } else if (currentProgramme && depth === programmeDepth + 1 && tag.name === "icon") {
+      setArtwork("icon", attrs.src ?? "");
+    } else if (currentProgramme && depth === programmeDepth + 1 && tag.name === "image") {
+      const kind = (attrs.type ?? "").trim().toLowerCase() || "image";
+      if (kind === "image" || kind === "poster" || kind === "still" || kind === "backdrop") {
+        pendingImage = { kind, value: "", depth, invalid: false };
+      }
     } else if (currentChannel && tag.name === "display-name") {
       field = { name: tag.name, language: text(attrs.lang ?? attrs["xml:lang"], 32) || null, value: "" };
     } else if (currentProgramme && ["title", "desc", "category"].includes(tag.name)) {
@@ -101,6 +143,10 @@ export function parseXMLTV(bytes: Uint8Array, onProgramme: (programme: XMLTVProg
   });
 
   const append = (value: string) => {
+    if (pendingImage && !pendingImage.invalid) {
+      if (pendingImage.value.length + value.length > ARTWORK_LIMIT) pendingImage.invalid = true;
+      else pendingImage.value += value;
+    }
     if (!field) return;
     const maximum = field.name === "desc" ? 20_000 : field.name === "display-name" ? 256 : 512;
     if (field.value.length < maximum) field.value += value.slice(0, maximum - field.value.length);
@@ -108,6 +154,11 @@ export function parseXMLTV(bytes: Uint8Array, onProgramme: (programme: XMLTVProg
   parser.on("text", append);
   parser.on("cdata", append);
   parser.on("closetag", (tag) => {
+    if (pendingImage && depth === pendingImage.depth) {
+      if (!pendingImage.invalid && tag.name === "image") setArtwork(pendingImage.kind, pendingImage.value);
+      pendingImage = null;
+    }
+    depth -= 1;
     if (field && tag.name === field.name) {
       const value = text(field.value, field.name === "desc" ? 20_000 : field.name === "display-name" ? 256 : 512);
       if (currentChannel && field.name === "display-name" && value) {
