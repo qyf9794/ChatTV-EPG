@@ -31,3 +31,28 @@ jobs:
         working-directory: backend
       - run: pnpm run test
         working-directory: backend
+
+  validate-supplement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: supplement/backend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: supplement/backend
+      - run: pnpm typecheck && pnpm test
+        working-directory: supplement/backend
+      - run: |
+          python3 scripts/test_public_epg_renewal.py
+          python3 scripts/test_local_epg_bulk_receipts.py
+          node --test backend/tools/public-epg-grabber-pilot/*.test.mjs
+        working-directory: supplement

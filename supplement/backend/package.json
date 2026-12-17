@@ -1,0 +1,11 @@
+{
+  "name": "chattv-public-epg-supplement",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.12.2",
+  "scripts": {
+    "typecheck": "pnpm --filter @vocaltv/public-epg-publisher build",
+    "test": "pnpm --filter @vocaltv/public-epg-publisher test"
+  },
+  "devDependencies": {"tsx": "4.23.15"}
+}

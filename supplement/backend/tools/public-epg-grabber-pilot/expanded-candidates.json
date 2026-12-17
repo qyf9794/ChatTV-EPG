@@ -1,0 +1,6196 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepository": "iptv-org/epg",
+  "upstreamCommit": "3feb97ea3c6b1d5e8eaee468e55ff29392c74269",
+  "verifiedRosterSHA256": "153ceb794c2ac0f02d6979061de6a842ed8d3fe9de49dc1aecf4fff994e2934d",
+  "candidates": [
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#12992",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "5USA.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "5USA.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5340",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "AniplusAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AniplusAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5258",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "ArirangTV.kr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ArirangTV.kr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4544",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCFour.uk@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCFour.uk",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "40",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "BBCNews.uk@Europe",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCNews.uk",
+        "feedID": "Europe"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64334#4174",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@ChannelIslands",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "ChannelIslands"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64300#4173",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@East",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "East"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64342#4166",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@EastMidlands",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "EastMidlands"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64344#17542",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@EastMidlandsHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "EastMidlandsHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4164",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@London",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "London"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#17536",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@LondonHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "LondonHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64368#4169",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthEastCumbria",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthEastCumbria"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64368#17545",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthEastCumbriaHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthEastCumbriaHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64376#4168",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthWest",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthWest"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64376#17544",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthWestHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthWestHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64424#4221",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthernIreland",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthernIreland"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64424#17597",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@NorthernIrelandHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "NorthernIrelandHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64392#4220",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@Scotland",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "Scotland"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64392#17596",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@ScotlandHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "ScotlandHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64265#4163",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@South",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "South"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64269#4172",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@SouthEast",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "SouthEast"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64328#4162",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@SouthWest",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "SouthWest"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64416#4222",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@Wales",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "Wales"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64320#4161",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@West",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "West"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64336#4165",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@WestMidlands",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "WestMidlands"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64357#4170",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@Yorkshire",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "Yorkshire"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64357#17546",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCOne.uk@YorkshireHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCOne.uk",
+        "feedID": "YorkshireHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4736",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCParliament.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCParliament.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#7168",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCRedButton1.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCRedButton1.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64392#4924",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCScotland.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCScotland.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4288",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCThree.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCThree.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#17472",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCTwo.uk@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCTwo.uk",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64424#4285",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCTwo.uk@NorthernIreland",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCTwo.uk",
+        "feedID": "NorthernIreland"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64424#17533",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCTwo.uk@NorthernIrelandHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCTwo.uk",
+        "feedID": "NorthernIrelandHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64416#4286",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "BBCTwo.uk@Wales",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCTwo.uk",
+        "feedID": "Wales"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#14384",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Blaze.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Blaze.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5171",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "BloombergTV.us@Asia",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BloombergTV.us",
+        "feedID": "Asia"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#18112",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "CBBC.uk@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CBBC.uk",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4608",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "CBBC.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CBBC.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#18176",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "CBeebies.uk@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CBeebies.uk",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#4672",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "CBeebies.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CBeebies.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5555",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "CCTV4Asia.cn@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CCTV4Asia.cn",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "571",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "CRTV.cm@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CRTV.cm",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5226",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "CartoonNetworkAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CartoonNetworkAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8384",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Channel4.uk@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Channel4.uk",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5002",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "Channel5.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Channel5.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8500",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Channel5.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Channel5.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5007",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "ChannelU.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ChannelU.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "6424",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "CinemaxAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CinemaxAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5206",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "CrimePlusInvestigationAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CrimePlusInvestigationAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "137",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "DMAX.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DMAX.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "142",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "DW.de@English",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DW.de",
+        "feedID": "English"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "2044",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "DeluxeRap.de@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DeluxeRap.de",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "de"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "230",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "DiscoveryHistory.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DiscoveryHistory.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "232",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "DiscoveryTurbo.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DiscoveryTurbo.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "583",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "DistritoComedia.mx@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DistritoComedia.mx",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "2444",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "DocuBox.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DocuBox.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8448",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "E4.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "E4.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1398",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "EnglishClubTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "EnglishClubTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1635",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "Eurochannel.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Eurochannel.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "de"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "2445",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "FashionBox.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FashionBox.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1256",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "FunBoxUHD.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FunBoxUHD.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "250",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "GODTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "GODTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#24448",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "GemsTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "GemsTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "191",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "Giallo.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Giallo.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "6420",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "HBOAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1646",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "HGTV.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HGTV.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5250",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "HGTVAsia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HGTVAsia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5209",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "HistoryAsia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HistoryAsia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#27840",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "HobbyMaker.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HobbyMaker.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8325",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "ITV2.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ITV2.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8294",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "ITV3.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ITV3.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8330",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "ITV4.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ITV4.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "3549",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "IqraaAfricaEurope.sa@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "IqraaAfricaEurope.sa",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "214",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "Iris.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Iris.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "1911",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "IslamChannel.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "IslamChannel.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1500",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "KBSWorld.kr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "KBSWorld.kr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#16200",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "KetchupTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "KetchupTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64275#32839",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "LatestTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LatestTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5302",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "LifetimeAsia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LifetimeAsia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1375",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "LoveNature.ca@4K",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LoveNature.ca",
+        "feedID": "4K"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "531",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "LuxeTV.lu@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LuxeTV.lu",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#13144",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "MBC.uk@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MBC.uk",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "268",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "MTV.de@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MTV.de",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "de"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "327",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "MUTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MUTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "258",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "Mezzo.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Mezzo.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1541",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "MezzoLive.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MezzoLive.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#8442",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "More4.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "More4.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "829",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "MyZenTV.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MyZenTV.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5682",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "NHKWorldPremium.jp@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NHKWorldPremium.jp",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5238",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "NickJrAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NickJrAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5240",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "NickelodeonAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NickelodeonAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "118",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "Nove.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Nove.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "2031",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "Now70s.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Now70s.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "1956",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "Now80s.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Now80s.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "1285",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "OTV.lb@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "OTV.lb",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#27968",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "PBSAmerica.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "PBSAmerica.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "321",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "PROTVInternational.ro@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "PROTVInternational.ro",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ro"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#13120",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "QVC.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "QVC.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:virgintvgo.virginmedia.com",
+      "sourcePriority": 24,
+      "site": "virgintvgo.virginmedia.com",
+      "siteID": "1868",
+      "channelPath": "sites/virgintvgo.virginmedia.com/virgintvgo.virginmedia.com.channels.xml",
+      "xmltvChannelID": "QVCBeauty.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "QVCBeauty.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#27328",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Quest.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Quest.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "2028",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "RaiItalia.it@EuropeAfrica",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RaiItalia.it",
+        "feedID": "EuropeAfrica"
+      },
+      "languageCodes": [
+        "it"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#23712",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Really.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Really.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64416#8456",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "S4C.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "S4C.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#20160",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TBNUK.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TBNUK.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "571",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "TELE5.de@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TELE5.de",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "de"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "446",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "TFX.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TFX.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64424#28865",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TG4.ie@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TG4.ie",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#15592",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TJC.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TJC.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5254",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "TLCSoutheastAsia.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TLCSoutheastAsia.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "1478",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "TRTBelgesel.tr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TRTBelgesel.tr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "tr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "346",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "TV2.dz@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TV2.dz",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.blue.ch",
+      "sourcePriority": 25,
+      "site": "tv.blue.ch",
+      "siteID": "639",
+      "channelPath": "sites/tv.blue.ch/tv.blue.ch.channels.xml",
+      "xmltvChannelID": "TVEInternacionalEurope.es@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVEInternacionalEurope.es",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "786",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSBoxing.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSBoxing.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "843",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSCipherNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSCipherNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "820",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSClassicMovies.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSClassicMovies.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "735",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSClassicSports.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSClassicSports.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "829",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSComedyNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSComedyNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "819",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSDriveInMovie.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSDriveInMovie.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "842",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSFilmNoirNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSFilmNoirNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "816",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSHiTops.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSHiTops.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "823",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSHollywoodHistory.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSHollywoodHistory.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "799",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSMainstreet.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSMainstreet.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "797",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSNostalgia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSNostalgia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "822",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSNostalgiaMovies.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSNostalgiaMovies.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "837",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSPinballNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSPinballNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "830",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSQuizShowNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSQuizShowNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "827",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSSelectNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSSelectNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "826",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSTallyHo.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSTallyHo.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "795",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSTavern.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSTavern.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "793",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSTurbo.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSTurbo.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "821",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSWesternMovie.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSWesternMovie.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watchyour.tv",
+      "sourcePriority": 28,
+      "site": "watchyour.tv",
+      "siteID": "798",
+      "channelPath": "sites/watchyour.tv/watchyour.tv.channels.xml",
+      "xmltvChannelID": "TVSWomenSports.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVSWomenSports.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64377#30209",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TVWarehouse.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVWarehouse.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#28224",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TalkingPicturesTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TalkingPicturesTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#23904",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "Thats70s.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Thats70s.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#27936",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "ThatsTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ThatsTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#16364",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "TogetherTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TogetherTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tv.sfr.fr",
+      "sourcePriority": 27,
+      "site": "tv.sfr.fr",
+      "siteID": "1179",
+      "channelPath": "sites/tv.sfr.fr/tv.sfr.fr.channels.xml",
+      "xmltvChannelID": "TraceAfrica.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TraceAfrica.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "fr"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5257",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "TraceSportStars.fr@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TraceSportStars.fr",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#12298",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "UW.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "UW.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:singtel.com",
+      "sourcePriority": 26,
+      "site": "singtel.com",
+      "siteID": "5680",
+      "channelPath": "sites/singtel.com/singtel.com.channels.xml",
+      "xmltvChannelID": "WION.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "WION.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:freeview.co.uk",
+      "sourcePriority": 23,
+      "site": "freeview.co.uk",
+      "siteID": "64257#22592",
+      "channelPath": "sites/freeview.co.uk/freeview.co.uk.channels.xml",
+      "xmltvChannelID": "talkSPORT.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "talkSPORT.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-10bold-nsw",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "10Bold.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "10Bold.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-gem-nsw",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "9Gem.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "9Gem.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-go-nsw",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "9Go.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "9Go.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-life-nsw",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "9Life.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "9Life.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-abc-kids",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "ABCKids.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ABCKids.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-abc-news",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "ABCNews.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ABCNews.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-abc-tv-plus",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "ABCTVPlus.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ABCTVPlus.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "756042898482927067",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "AfricanewsEnglish.fr@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AfricanewsEnglish.fr",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "931186243466302968",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "AutenticHistory.de@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AutenticHistory.de",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "931186243466302967",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "AutenticTravel.de@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AutenticTravel.de",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "530040610393425513",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "BloombergOriginals.us@US",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BloombergOriginals.us",
+        "feedID": "US"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "989293714931712086",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "CGTNGlobalBiz.cn@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CGTNGlobalBiz.cn",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "1022680398146637012",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "CNAOriginals.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNAOriginals.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ3504545A",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "CarsTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CarsTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:ziggogo.tv",
+      "sourcePriority": 29,
+      "site": "ziggogo.tv",
+      "siteID": "NL_000090_019492",
+      "channelPath": "sites/ziggogo.tv/ziggogo.tv.channels.xml",
+      "xmltvChannelID": "CartoonitoCEE.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CartoonitoCEE.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "nl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-68cf04206c85720419d2d391",
+      "sourcePriority": 6,
+      "site": "i.mjh.nz",
+      "siteID": "au/Sydney/epg#mjh-channel-9-nsw",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_au.channels.xml",
+      "xmltvChannelID": "Channel9.au@Sydney",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Channel9.au",
+        "feedID": "Sydney"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "989293714931712088",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "ChinaTravel.cn@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ChinaTravel.cn",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ30000148W",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "Cinevault80s.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Cinevault80s.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBA3800005NI",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "Clarity4K.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Clarity4K.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBC100000630",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "DUST.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DUST.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:xumo.tv",
+      "sourcePriority": 32,
+      "site": "xumo.tv",
+      "siteID": "50#9999615",
+      "channelPath": "sites/xumo.tv/xumo.tv.channels.xml",
+      "xmltvChannelID": "DarkMatterTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DarkMatterTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "989293714931712087",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "DiscoveringChina.cn@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DiscoveringChina.cn",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:xumo.tv",
+      "sourcePriority": 32,
+      "site": "xumo.tv",
+      "siteID": "0#99991638",
+      "channelPath": "sites/xumo.tv/xumo.tv.channels.xml",
+      "xmltvChannelID": "DocumentaryPlus.us@US",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DocumentaryPlus.us",
+        "feedID": "US"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "925710235225102102",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "DroneTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DroneTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ30000039U",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "DryBarComedyPlus.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DryBarComedyPlus.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "878480139561207371",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "FUELTV.pt@AU",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FUELTV.pt",
+        "feedID": "AU"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:ziggogo.tv",
+      "sourcePriority": 29,
+      "site": "ziggogo.tv",
+      "siteID": "NL_000053_019653",
+      "channelPath": "sites/ziggogo.tv/ziggogo.tv.channels.xml",
+      "xmltvChannelID": "Film1Action.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Film1Action.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "nl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:xumo.tv",
+      "sourcePriority": 32,
+      "site": "xumo.tv",
+      "siteID": "150#99951494",
+      "channelPath": "sites/xumo.tv/xumo.tv.channels.xml",
+      "xmltvChannelID": "Heartland.us@Eastern",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Heartland.us",
+        "feedID": "Eastern"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBC2400015DO",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "HollyWire.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HollyWire.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:ziggogo.tv",
+      "sourcePriority": 29,
+      "site": "ziggogo.tv",
+      "siteID": "NL_000069_020071",
+      "channelPath": "sites/ziggogo.tv/ziggogo.tv.channels.xml",
+      "xmltvChannelID": "HorseCountryTV.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HorseCountryTV.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "nl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ2200009C2",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "Hungry.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Hungry.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "878085677857115004",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "INFAST.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "INFAST.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "910031136947176350",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "INWILD.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "INWILD.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "878087694210044785",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "InTrouble.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "InTrouble.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "878089883754168603",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "InWonder.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "InWonder.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:teliatv.ee",
+      "sourcePriority": 30,
+      "site": "teliatv.ee",
+      "siteID": "en#1086",
+      "channelPath": "sites/teliatv.ee/teliatv.ee_en.channels.xml",
+      "xmltvChannelID": "KidZoneMax.ee@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "KidZoneMax.ee",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "999420644834214639",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "LoveThePlanet.es@EN",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LoveThePlanet.es",
+        "feedID": "EN"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBA3000044BJ",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "LuckyDog.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LuckyDog.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ340000677",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "MagellanTVNow.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MagellanTVNow.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBB40000028E",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "NBCLX.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NBCLX.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "879954448393700570",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "NewsmaxTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NewsmaxTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:xumo.tv",
+      "sourcePriority": 32,
+      "site": "xumo.tv",
+      "siteID": "0#99991148",
+      "channelPath": "sites/xumo.tv/xumo.tv.channels.xml",
+      "xmltvChannelID": "Newsy.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Newsy.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:ziggogo.tv",
+      "sourcePriority": 29,
+      "site": "ziggogo.tv",
+      "siteID": "NL_000029_019046",
+      "channelPath": "sites/ziggogo.tv/ziggogo.tv.channels.xml",
+      "xmltvChannelID": "Nickelodeon.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Nickelodeon.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "nl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:teliatv.ee",
+      "sourcePriority": 30,
+      "site": "teliatv.ee",
+      "siteID": "en#58",
+      "channelPath": "sites/teliatv.ee/teliatv.ee_en.channels.xml",
+      "xmltvChannelID": "Nickelodeon.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Nickelodeon.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBB1900002KF",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "RealAmericasVoice.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RealAmericasVoice.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "979187723418476851",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "RedBullTV.at@AU",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RedBullTV.at",
+        "feedID": "AU"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "968808735454013031",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "RedBullTV.at@EUMENA",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RedBullTV.at",
+        "feedID": "EUMENA"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "968808735454013033",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "RedBullTV.at@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RedBullTV.at",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBA3000043LH",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "SamsungWildlife.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SamsungWildlife.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:xumo.tv",
+      "sourcePriority": 32,
+      "site": "xumo.tv",
+      "siteID": "300#99951545",
+      "channelPath": "sites/xumo.tv/xumo.tv.channels.xml",
+      "xmltvChannelID": "SpaceLivepoweredbysen.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SpaceLivepoweredbysen.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USAJ3504705A",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "Stadium.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Stadium.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "1004498718126777098",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "StingrayRememberthe80s.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "StingrayRememberthe80s.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "931186243466302960",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "TerraMaterWILD.de@English",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TerraMaterWILD.de",
+        "feedID": "English"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "999420644834214632",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "Trailers.es@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Trailers.es",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-5f12e5943977c123ae609757",
+      "sourcePriority": 4,
+      "site": "i.mjh.nz",
+      "siteID": "PlutoTV/us#61d4b38226b8a50007fe03a6",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_pluto.channels.xml",
+      "xmltvChannelID": "VevoRetroRock.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "VevoRetroRock.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "879572040829901641",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "WaterBear.ch@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "WaterBear.ch",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:watch.whaletvplus.com",
+      "sourcePriority": 31,
+      "site": "watch.whaletvplus.com",
+      "siteID": "756082902361969311",
+      "channelPath": "sites/watch.whaletvplus.com/watch.whaletvplus.com.channels.xml",
+      "xmltvChannelID": "YuGiOhenespanol.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "YuGiOhenespanol.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "public-f052ed19cc993c717cc4e430",
+      "sourcePriority": 2,
+      "site": "i.mjh.nz",
+      "siteID": "SamsungTVPlus/us#USBC2400019EF",
+      "channelPath": "sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml",
+      "xmltvChannelID": "ZooMoo.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ZooMoo.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#261",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "1KZNTV.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "1KZNTV.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10200",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "360TuneBox.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "360TuneBox.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "three-angels-broadcasting-network/19066",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "3ABNEnglish.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "3ABNEnglish.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_ABP_NEWS",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "ABPNews.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ABPNews.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10024",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "AMCEurope.uk@CzechRepublic",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AMCEurope.uk",
+        "feedID": "CzechRepublic"
+      },
+      "languageCodes": [
+        "sk"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "amp2/13283",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "AMP2.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AMP2.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_BBC_NEWS",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "BBCNews.uk@SouthAsia",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BBCNews.uk",
+        "feedID": "SouthAsia"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_BHARAT_EXPRESS",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "BharatExpress.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BharatExpress.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_CNBC_TV18",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "CNBCTV18.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNBCTV18.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "cnn-international-north-america/3008",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "CNNInternational.us@NorthAmerica",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNNInternational.us",
+        "feedID": "NorthAmerica"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_CNN_INTERNATIONAL",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "CNNInternational.us@SouthAsia",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNNInternational.us",
+        "feedID": "SouthAsia"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_CNN_NEWS18",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "CNNNews18.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNNNews18.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "cp24-cablepulse-24/321",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "CP24.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CP24.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "cpac-ottawa/127",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "CPACEnglish.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CPACEnglish.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#263",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "CapeTownTV.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CapeTownTV.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "charge/15228",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "Charge.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Charge.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "comet-tv/16811",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "Comet.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Comet.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "cottage-life/455",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "CottageLife.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CottageLife.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_DD_NORTH_EAST",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "DDAssam.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DDAssam.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_DD_INDIA",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "DDIndia.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DDIndia.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_DD_SHILLONG",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "DDMeghalaya.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DDMeghalaya.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_DD_SPORTS_HD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "DDSports.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DDSports.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_DD_URDU",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "DDUrdu.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DDUrdu.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "estv-hd/18805",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "ESTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ESTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "ewtn-usa/620",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "EWTN.us@English",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "EWTN.us",
+        "feedID": "English"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10130",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "FastFunBox.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FastFunBox.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10128",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "FightBox.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FightBox.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "fox-deportes-hd/10502",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "FoxDeportes.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FoxDeportes.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "hsn-2/13495",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "HSN2.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HSN2.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_HISTORY_TV18_HD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "HistoryTV18.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HistoryTV18.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "hope-channel/6827",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "HopeChannelNorthAmerica.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HopeChannelNorthAmerica.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_HORNBILL",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "HornbillTV.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HornbillTV.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_INDIA_AHEAD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "IndiaAhead.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "IndiaAhead.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10087",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "JimJam.hu@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "JimJam.hu",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "sk"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "abc-knxv-phoenix-az-hd/5721",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "KNXVTV611.us@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "KNXVTV611.us",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "ontario-legislature/417",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "LegislativeAssemblyofOntario.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "LegislativeAssemblyofOntario.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "msg-madison-square-gardens-hd/4695",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "MSG.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MSG.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "mtv-live-hd/6081",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "MTVLive.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MTVLive.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10085",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "MinimaxCEE.cz@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MinimaxCEE.cz",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "sk"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_MOVIES_NOW_HD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "MoviesNow.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MoviesNow.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_NDTV_24X7",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "NDTV24x7.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NDTV24x7.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_GOOD_TIMES",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "NDTVGoodTimes.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NDTVGoodTimes.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_NDTV_PROFIT_PRIME",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "NDTVProfit.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NDTVProfit.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_NEWS18_ASSAM_NORTHSYMHYPEAST",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "News18AssamNorthEast.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "News18AssamNorthEast.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10089",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "NickJr.cz@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NickJr.cz",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "sk"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_NICK_JUNIOR",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "NickJr.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NickJr.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_NORTH_EAST_LIVE",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "NortheastLive.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NortheastLive.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "ontv4u/13142",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "OnTV4U.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "OnTV4U.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "one-america-news-network/12614",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "OneAmericaNewsNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "OneAmericaNewsNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "outdoor-channel-us-hd/4638",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "OutdoorChannel.us@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "OutdoorChannel.us",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "pbs-kids-247/31867",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "PBSKids.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "PBSKids.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "positiv/4456",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "PositivTV.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "PositivTV.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#407",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "RT.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RT.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_RT",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "RTIndia.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTIndia.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "revolt-tv/11301",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "Revolt.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Revolt.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#191",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "SABC1.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SABC1.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#192",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "SABC2.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SABC2.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#193",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "SABC3.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SABC3.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_SANSAD_TV_SYMHYP_1_HD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "SansadTV1.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SansadTV1.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_SANSAD_TV",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "SansadTV1.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SansadTV1.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_SANSAD_TV_HD",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "SansadTV2.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SansadTV2.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_SANSAD_TV_SYMHYP_RAJYA_SABHA",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "SansadTV2.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SansadTV2.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "shop-lc/36273",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "ShopLC.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ShopLC.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:horizon.tv",
+      "sourcePriority": 34,
+      "site": "horizon.tv",
+      "siteID": "10155",
+      "channelPath": "sites/horizon.tv/horizon.tv.channels.xml",
+      "xmltvChannelID": "SorozatPlus.hu@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SorozatPlus.hu",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "hu"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#251",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "SowetoTV.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SowetoTV.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "tsn4/279",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "TSN4.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TSN4.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "the-nest/14118",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "TheNest.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TheNest.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:airtelxstream.in",
+      "sourcePriority": 35,
+      "site": "airtelxstream.in",
+      "siteID": "LIVETV_LIVETVCHANNEL_TRAVELXP",
+      "channelPath": "sites/airtelxstream.in/airtelxstream.in.channels.xml",
+      "xmltvChannelID": "Travelxp.in@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Travelxp.in",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:dstv.com",
+      "sourcePriority": 33,
+      "site": "dstv.com",
+      "siteID": "zaf#262",
+      "channelPath": "sites/dstv.com/dstv.com_za.channels.xml",
+      "xmltvChannelID": "TshwaneTV.za@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TshwaneTV.za",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "abc-wplg-miami-fl-hd/5722",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "WPLG101.us@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "WPLG101.us",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "wild-tv/2976",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "WildTV.ca@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "WildTV.ca",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "pbs-world/10214",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "WorldChannel.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "WorldChannel.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "yes-network/1953",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "YesNetwork.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "YesNetwork.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvpassport.com",
+      "sourcePriority": 36,
+      "site": "tvpassport.com",
+      "siteID": "bein-sport-usa-hd/10854",
+      "channelPath": "sites/tvpassport.com/tvpassport.com.channels.xml",
+      "xmltvChannelID": "beINSportsUSA.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "beINSportsUSA.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "amedia1",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "A1.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "A1.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "4c25cb31-4a19-4d5b-9926-a51a8b289ae5",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "ArirangTV.kr@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ArirangTV.kr",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "btv",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "BTV.ug@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "BTV.ug",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programacion.tcc.com.uy",
+      "sourcePriority": 39,
+      "site": "programacion.tcc.com.uy",
+      "siteID": "423",
+      "channelPath": "sites/programacion.tcc.com.uy/programacion.tcc.com.uy.channels.xml",
+      "xmltvChannelID": "CNNInternational.us@LatinAmerica",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CNNInternational.us",
+        "feedID": "LatinAmerica"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "3c85588c-262b-43de-b9c3-0f0fd51466d9",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "CinemaxAsia.sg@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CinemaxAsia.sg",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "701",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV1.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV1.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "710",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV10.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV10.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "711",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV11.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV11.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "712",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV12.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV12.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "713",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV13.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV13.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "714",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV14.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV14.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "715",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV15.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV15.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "702",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV2.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV2.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "703",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV3.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV3.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "704",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV4.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV4.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "705",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV5.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV5.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "706",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV6.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV6.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "707",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV7.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV7.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "708",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV8.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV8.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "709",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "DLTV9.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DLTV9.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "824bd5da-016e-4e10-9c8e-2c33fbc179d4",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "DreamWorksChannelAsia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DreamWorksChannelAsia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "english-class",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "EnglishClass.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "EnglishClass.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "f948f494-b2bd-4b92-8752-878938966e49",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "EuronewsEnglish.fr@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "EuronewsEnglish.fr",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programacion.tcc.com.uy",
+      "sourcePriority": 39,
+      "site": "programacion.tcc.com.uy",
+      "siteID": "300",
+      "channelPath": "sites/programacion.tcc.com.uy/programacion.tcc.com.uy.channels.xml",
+      "xmltvChannelID": "EuropaEuropa.ar@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "EuropaEuropa.ar",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:orangetv.orange.es",
+      "sourcePriority": 38,
+      "site": "orangetv.orange.es",
+      "siteID": "1091",
+      "channelPath": "sites/orangetv.orange.es/orangetv.orange.es.channels.xml",
+      "xmltvChannelID": "FightBox.nl@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "FightBox.nl",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "gametoon",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "Gametoon.nl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Gametoon.nl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "dea58cb4-eba4-4d53-a1c4-ff8e501e2adf",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "HBOAsia.sg@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOAsia.sg",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "dddf00c0-b347-472d-bc30-d44fd837cde2",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "HBOFamilyAsia.sg@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOFamilyAsia.sg",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "d5fa461f-bbfc-4706-9b72-9ea67c946394",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "HBOHitsAsia.sg@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOHitsAsia.sg",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "0ef9316c-9b57-42fb-80d2-49297d7a7bac",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "HBOSignatureAsia.sg@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOSignatureAsia.sg",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programacion.tcc.com.uy",
+      "sourcePriority": 39,
+      "site": "programacion.tcc.com.uy",
+      "siteID": "198",
+      "channelPath": "sites/programacion.tcc.com.uy/programacion.tcc.com.uy.channels.xml",
+      "xmltvChannelID": "HBOSignatureLatinAmerica.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "HBOSignatureLatinAmerica.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "m1global",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "MMATVcom.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MMATVcom.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "mangystay",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "Mangystay.kz@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Mangystay.kz",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "muzzone",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "MuzzOne.kz@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "MuzzOne.kz",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:starhubtvplus.com",
+      "sourcePriority": 41,
+      "site": "starhubtvplus.com",
+      "siteID": "7b781d20-7138-4ffb-bd9d-6b12e473043b",
+      "channelPath": "sites/starhubtvplus.com/starhubtvplus.com_en.channels.xml",
+      "xmltvChannelID": "NHKWorldJapan.jp@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NHKWorldJapan.jp",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:orangetv.orange.es",
+      "sourcePriority": 38,
+      "site": "orangetv.orange.es",
+      "siteID": "11128",
+      "channelPath": "sites/orangetv.orange.es/orangetv.orange.es.channels.xml",
+      "xmltvChannelID": "NauticalChannel.it@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NauticalChannel.it",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "es"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "oxota-i-rybalka",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "Okhotairybalka.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Okhotairybalka.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "rtg-tv",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "RTGTV.ru@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTGTV.ru",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rthk.hk",
+      "sourcePriority": 40,
+      "site": "rthk.hk",
+      "siteID": "32",
+      "channelPath": "sites/rthk.hk/rthk.hk_en.channels.xml",
+      "xmltvChannelID": "RTHKTV32.hk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTHKTV32.hk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rthk.hk",
+      "sourcePriority": 40,
+      "site": "rthk.hk",
+      "siteID": "33",
+      "channelPath": "sites/rthk.hk/rthk.hk_en.channels.xml",
+      "xmltvChannelID": "RTHKTV33.hk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTHKTV33.hk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rthk.hk",
+      "sourcePriority": 40,
+      "site": "rthk.hk",
+      "siteID": "34",
+      "channelPath": "sites/rthk.hk/rthk.hk_en.channels.xml",
+      "xmltvChannelID": "RTHKTV34.hk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTHKTV34.hk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "sport1-baltic",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "Sport1Baltic.ua@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Sport1Baltic.ua",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "tbn-armenia",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "TBNArmenia.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TBNArmenia.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:gigatv.3bbtv.co.th",
+      "sourcePriority": 42,
+      "site": "gigatv.3bbtv.co.th",
+      "siteID": "16",
+      "channelPath": "sites/gigatv.3bbtv.co.th/gigatv.3bbtv.co.th.channels.xml",
+      "xmltvChannelID": "TNN16.th@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TNN16.th",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "th"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "tvp-world",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "TVPWorld.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVPWorld.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "tv1000-cee",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "ViasatKino.ua@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ViasatKino.ua",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "tv1000-action-cee",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "ViasatKinoAction.ua@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ViasatKinoAction.ua",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:epg.iptvx.one",
+      "sourcePriority": 37,
+      "site": "epg.iptvx.one",
+      "siteID": "vip-comedy-cee",
+      "channelPath": "sites/epg.iptvx.one/epg.iptvx.one.channels.xml",
+      "xmltvChannelID": "ViasatKinoComedy.ua@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ViasatKinoComedy.ua",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ru"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1855/al-jazeera-english-hd",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "AlJazeera.qa@EnglishHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AlJazeera.qa",
+        "feedID": "EnglishHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "168/animal-planet",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "AnimalPlanet.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "AnimalPlanet.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "bbc-cbeebies-2",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "CBeebies.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CBeebies.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "boomerang-270",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "CartoonitoCEE.uk@Poland",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "CartoonitoCEE.uk",
+        "feedID": "Poland"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "169/discovery-channel",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "DiscoveryChannel.uk@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "DiscoveryChannel.uk",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "eleven-208",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "ElevenSports1.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ElevenSports1.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "eleven-sports-212",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "ElevenSports2.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ElevenSports2.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "eleven-extra-531",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "ElevenSports3.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ElevenSports3.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "eleven-sports-4-607",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "ElevenSports4.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ElevenSports4.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "fox-127",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "Fox.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Fox.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "2139/france-24-english-hd",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "France24.fr@EnglishHD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "France24.fr",
+        "feedID": "EnglishHD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "history-91",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "History.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "History.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:zee5.com",
+      "sourcePriority": 43,
+      "site": "zee5.com",
+      "siteID": "0-9-indiatoday",
+      "channelPath": "sites/zee5.com/zee5.com.channels.xml",
+      "xmltvChannelID": "IndiaToday.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "IndiaToday.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "national-geographic-channel-32",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "NationalGeographic.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NationalGeographic.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "177/national-geographic-channel",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "NationalGeographic.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "NationalGeographic.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:zee5.com",
+      "sourcePriority": 43,
+      "site": "zee5.com",
+      "siteID": "0-9-261",
+      "channelPath": "sites/zee5.com/zee5.com.channels.xml",
+      "xmltvChannelID": "News9Live.in@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "News9Live.in",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "188/nickelodeon",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "Nickelodeon.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Nickelodeon.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "nickelodeon-hd-44",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "Nicktoons.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Nicktoons.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "polsat-jimjam-89",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "PolsatJimJam.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "PolsatJimJam.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1649/rte-jr",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "RTEjr.ie@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "RTEjr.ie",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "sbn-630",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "SBNTVInternational.us@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SBNTVInternational.us",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "scifi-universal-20",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "SciFi.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SciFi.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1670/sky-sports-f1",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "SkySportsF1.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SkySportsF1.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "435/sky-sports-nfl",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "SkySportsNFL.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SkySportsNFL.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "231/sky-sports-news",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "SkySportsNews.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "SkySportsNews.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1804/tnt-sports-1",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "TNTSports1.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TNTSports1.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1806/tnt-sports-2",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "TNTSports2.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TNTSports2.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1952/tnt-sports-3",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "TNTSports3.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TNTSports3.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "1492/tnt-sports-4",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "TNTSports4.uk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TNTSports4.uk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:tvireland.ie",
+      "sourcePriority": 45,
+      "site": "tvireland.ie",
+      "siteID": "2083/trt-world-hd",
+      "channelPath": "sites/tvireland.ie/tvireland.ie.channels.xml",
+      "xmltvChannelID": "TRTWorld.tr@HD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TRTWorld.tr",
+        "feedID": "HD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "teennick",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "TeenNick.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TeenNick.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:programtv.onet.pl",
+      "sourcePriority": 44,
+      "site": "programtv.onet.pl",
+      "siteID": "travel-channel-201",
+      "channelPath": "sites/programtv.onet.pl/programtv.onet.pl.channels.xml",
+      "xmltvChannelID": "TravelChannel.pl@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TravelChannel.pl",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "pl"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:zee5.com",
+      "sourcePriority": 43,
+      "site": "zee5.com",
+      "siteID": "0-9-9z5825786",
+      "channelPath": "sites/zee5.com/zee5.com.channels.xml",
+      "xmltvChannelID": "ZeeOne.uk@UK",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ZeeOne.uk",
+        "feedID": "UK"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:zee5.com",
+      "sourcePriority": 43,
+      "site": "zee5.com",
+      "siteID": "0-9-zeetvapac",
+      "channelPath": "sites/zee5.com/zee5.com.channels.xml",
+      "xmltvChannelID": "ZeeTVAsiaPacific.sg@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "ZeeTVAsiaPacific.sg",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "en"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:maxstream.tv",
+      "sourcePriority": 46,
+      "site": "maxstream.tv",
+      "siteID": "0_jqlzd1wf",
+      "channelPath": "sites/maxstream.tv/maxstream.tv.channels.xml",
+      "xmltvChannelID": "KIX.hk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "KIX.hk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "id"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:maxstream.tv",
+      "sourcePriority": 46,
+      "site": "maxstream.tv",
+      "siteID": "0_iu9ah7cu",
+      "channelPath": "sites/maxstream.tv/maxstream.tv.channels.xml",
+      "xmltvChannelID": "TVRIWorld.id@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TVRIWorld.id",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "id"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:maxstream.tv",
+      "sourcePriority": 46,
+      "site": "maxstream.tv",
+      "siteID": "0_cms3x58k",
+      "channelPath": "sites/maxstream.tv/maxstream.tv.channels.xml",
+      "xmltvChannelID": "TheIndonesiaChannel.id@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TheIndonesiaChannel.id",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "id"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:maxstream.tv",
+      "sourcePriority": 46,
+      "site": "maxstream.tv",
+      "siteID": "0_wiy2wbmv",
+      "channelPath": "sites/maxstream.tv/maxstream.tv.channels.xml",
+      "xmltvChannelID": "Thrill.hk@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Thrill.hk",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "id"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rtmklik.rtm.gov.my",
+      "sourcePriority": 47,
+      "site": "rtmklik.rtm.gov.my",
+      "siteID": "3",
+      "channelPath": "sites/rtmklik.rtm.gov.my/rtmklik.rtm.gov.my.channels.xml",
+      "xmltvChannelID": "Okey.my@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "Okey.my",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ms"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rtmklik.rtm.gov.my",
+      "sourcePriority": 47,
+      "site": "rtmklik.rtm.gov.my",
+      "siteID": "1",
+      "channelPath": "sites/rtmklik.rtm.gov.my/rtmklik.rtm.gov.my.channels.xml",
+      "xmltvChannelID": "TV1.my@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TV1.my",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ms"
+      ],
+      "categoryIDs": []
+    },
+    {
+      "sourceID": "iptv-org:grabber:rtmklik.rtm.gov.my",
+      "sourcePriority": 47,
+      "site": "rtmklik.rtm.gov.my",
+      "siteID": "2",
+      "channelPath": "sites/rtmklik.rtm.gov.my/rtmklik.rtm.gov.my.channels.xml",
+      "xmltvChannelID": "TV2.my@SD",
+      "externalIdentity": {
+        "provider": "iptv-org",
+        "channelID": "TV2.my",
+        "feedID": "SD"
+      },
+      "languageCodes": [
+        "ms"
+      ],
+      "categoryIDs": []
+    }
+  ]
+}
