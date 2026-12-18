@@ -51,7 +51,7 @@ collector.HOSTS.update(EXTRA_HOSTS)
 
 
 # Match the core collector and publisher on the programme-only handoff.
-MAX_HANDOFF_BYTES = 20 * 1024**2
+MAX_HANDOFF_BYTES = 32 * 1024**2
 MAX_OTHER_JSON_BYTES = 16 * 1024**2
 
 

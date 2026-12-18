@@ -1,4 +1,4 @@
-import { boundGeneratedXML, XML_HEADER, XML_FOOTER, MAX_SOURCE_XML_BYTES } from "./generated-xml-budget.js";
+import { boundGeneratedXML, XML_HEADER, XML_FOOTER, MAX_SOURCE_XML_BYTES, partitionGeneratedChannelXML, type GeneratedChannelXML } from "./generated-xml-budget.js";
 import { parseXMLTV, programmeArtworkMarkup, safeProgrammeArtworkURL } from "./xmltv.js";
 
 export const RAKUTEN_SOURCE_ID = "iptv-org:grabber:rakuten.tv";
@@ -163,8 +163,8 @@ export function auditedPlutoItaly(approvedRoster: unknown): ReadonlySet<string> 
 }
 
 /** Accept only sanitized, whole, still-valid airings for the committed horizon. */
-export function providerEditionXML(bytes: Uint8Array, now: number, horizon: number,
-  plutoIDs?: ReadonlySet<string>): Uint8Array {
+function providerEditionMarkup(bytes: Uint8Array, now: number, horizon: number,
+  plutoIDs?: ReadonlySet<string>): GeneratedChannelXML[] {
   const provider = plutoIDs ? "pluto.tv" : "rakuten.tv";
   if (!bytes.length || bytes.byteLength > MAX_STAGE_BYTES) throw new Error("rakuten_stage_size");
   const stage = asRecord(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
@@ -175,7 +175,7 @@ export function providerEditionXML(bytes: Uint8Array, now: number, horizon: numb
     || typeof collectedAt !== "number" || !Number.isSafeInteger(collectedAt) || collectedAt < from
     || collectedAt >= from + HOUR || collectedAt > now + 60_000 || now - collectedAt > 2 * HOUR
     || !Array.isArray(stage.editions) || stage.editions.length > PAGE_SIZE * MAX_PAGES) throw new Error("rakuten_stage_invalid");
-  const seen = new Set<string>(), parts = ['<?xml version="1.0" encoding="UTF-8"?><tv>'];
+  const seen = new Set<string>(), parts: GeneratedChannelXML[] = [];
   let count = 0;
   for (const item of stage.editions) {
     const row = asRecord(item), { id, title } = row;
@@ -202,12 +202,24 @@ export function providerEditionXML(bytes: Uint8Array, now: number, horizon: numb
       lines.push(`<programme channel="${key}" start="${stamp(start)}" stop="${stamp(end)}"><title>${escape(p.title)}</title>${desc}${image}</programme>`);
     }
     if (lines.length) {
-      parts.push(`<channel id="${key}"><display-name>${escape(title)}</display-name></channel>`, ...lines);
+      parts.push({ channel: `<channel id="${key}"><display-name>${escape(title)}</display-name></channel>`, programmes: lines });
       count += lines.length;
     }
   }
   if (!count) throw new Error("rakuten_stage_empty");
-  return boundGeneratedXML(plutoIDs ? PLUTO_SOURCE_ID : RAKUTEN_SOURCE_ID, parts.join("") + XML_FOOTER).xml;
+  return parts;
+}
+
+export function providerEditionXML(bytes: Uint8Array, now: number, horizon: number,
+  plutoIDs?: ReadonlySet<string>): Uint8Array {
+  const rows = providerEditionMarkup(bytes, now, horizon, plutoIDs);
+  return boundGeneratedXML(plutoIDs ? PLUTO_SOURCE_ID : RAKUTEN_SOURCE_ID,
+    XML_HEADER + rows.map((row) => row.channel + row.programmes.join("")).join("") + XML_FOOTER).xml;
+}
+
+export function providerEditionXMLParts(bytes: Uint8Array, now: number, horizon: number,
+  maximumPartBytes: number, plutoIDs?: ReadonlySet<string>): Uint8Array[] {
+  return partitionGeneratedChannelXML(providerEditionMarkup(bytes, now, horizon, plutoIDs), maximumPartBytes);
 }
 
 export const rakutenEditionXML = (bytes: Uint8Array, now: number, horizon: number): Uint8Array =>

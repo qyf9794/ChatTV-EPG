@@ -7,10 +7,11 @@ import {
   type PublicProgrammeChannel, type ProgrammePartRef, type PublicSupplementIdentity
 } from "@vocaltv/public-epg-contract";
 import { grabberStagePublication } from "./grabber-stage.js";
-import { PLUTO_SOURCE_ID, RAKUTEN_SOURCE_ID, auditedPlutoItaly, mergeEditionXML, providerEditionXML, rakutenEditionXML } from "./provider-editions.js";
+import { PLUTO_SOURCE_ID, RAKUTEN_SOURCE_ID, auditedPlutoItaly, providerEditionXMLParts } from "./provider-editions.js";
 import { publicEpgGrabberSources, publicEpgLocalBulkSources, publicEpgProviderEditionSources } from "./sources.js";
 import type { ChannelSeed } from "./identity.js";
-import { buildSourceIndex } from "./programmes.js";
+import { buildSourceIndex, reprojectSourceIndex, type GeneratedSourceIndex } from "./programmes.js";
+import { checkGeneratedXMLPartitionBudget, MAX_SOURCE_XML_BYTES } from "./generated-xml-budget.js";
 import { programmeRecords, programmeNameRecords, writeRoutedDirectory, readRoutedDirectory } from "./index-builder.js";
 import { getVerifiedBytes, sha256, stableJSON, jsonBytes, registerArtifactIOAlias, type RetentionObjectStore } from "./encoding.js";
 import { BudgetedObjectStore, PublishLease, PUBLISHER_RUN_LIMITS, publicationLeaseHeartbeat,
@@ -151,8 +152,12 @@ export function prepareSupplementXML(options: {
 }, namespace: "v3" | "v4" | "v5", now: number, localOnly = false) {
   const extended = namespace !== "v3";
   const releasedV3 = !extended && !localOnly;
-  const { xmlBySource, validUntil, xmlBudgetAdjustments } = grabberStagePublication(options.stageBytes, options.rosterBytes, now, {
+  const generatedPartLimits = new Map([...publicEpgGrabberSources, ...publicEpgLocalBulkSources, ...publicEpgProviderEditionSources]
+    .map((source) => [source.id, supplementPartBytes(source)]));
+  const partLimit = (sourceID: string) => generatedPartLimits.get(sourceID)!;
+  const { partitionedSources: xmlPartsBySource, validUntil } = grabberStagePublication(options.stageBytes, options.rosterBytes, now, {
     independentWindows: extended,
+    generatedPartLimits,
     omitPlutoItaly: namespace === "v4" || namespace === "v5" && (!localOnly || !!options.plutoItalyStageBytes),
     localBulkAcceptance: extended || options.localBulkAcceptance === true,
     releasedV3,
@@ -162,17 +167,56 @@ export function prepareSupplementXML(options: {
   });
   if (options.rakutenStageBytes) {
     if (namespace !== "v5" || !validUntil) throw new Error("rakuten_stage_requires_v5");
-    xmlBySource.set(RAKUTEN_SOURCE_ID, rakutenEditionXML(options.rakutenStageBytes, now, Date.parse(validUntil)));
+    xmlPartsBySource.set(RAKUTEN_SOURCE_ID, providerEditionXMLParts(options.rakutenStageBytes, now,
+      Date.parse(validUntil), partLimit(RAKUTEN_SOURCE_ID)));
   }
   if (options.plutoItalyStageBytes) {
     if (namespace !== "v5" || !validUntil) throw new Error("pluto_italy_stage_requires_v5");
-    const xml = providerEditionXML(options.plutoItalyStageBytes, now, Date.parse(validUntil),
-      auditedPlutoItaly(parse(options.rosterBytes)));
-    const merged = mergeEditionXML(xmlBySource.get(PLUTO_SOURCE_ID), xml);
-    xmlBySource.set(PLUTO_SOURCE_ID, merged.xml);
-    if (merged.adjustment) xmlBudgetAdjustments.push(merged.adjustment);
+    const parts = [...(xmlPartsBySource.get(PLUTO_SOURCE_ID) ?? []),
+      ...providerEditionXMLParts(options.plutoItalyStageBytes, now, Date.parse(validUntil),
+        partLimit(PLUTO_SOURCE_ID), auditedPlutoItaly(parse(options.rosterBytes)))];
+    checkGeneratedXMLPartitionBudget(parts, partLimit(PLUTO_SOURCE_ID));
+    xmlPartsBySource.set(PLUTO_SOURCE_ID, parts);
   }
-  return { xmlBySource, validUntil, xmlBudgetAdjustments };
+  const partitionedSourceBytes = [...xmlPartsBySource].flatMap(([sourceID, parts]) =>
+    parts.length > 1 ? [{ sourceID, parts: parts.map((part) => part.byteLength) }] : []);
+  const totalBytes = [...xmlPartsBySource.values()].flat().reduce((sum, part) => sum + part.byteLength, 0);
+  if (totalBytes > 160 * 1024 * 1024) throw new Error("supplement_generated_xml_aggregate_budget");
+  return { xmlPartsBySource, validUntil, partitionedSourceBytes };
+}
+
+function supplementPartBytes(source: Parameters<typeof buildSourceIndex>[1]) {
+  return Math.min(MAX_SOURCE_XML_BYTES, source.maximumCompressedBytes, source.maximumDecompressedBytes);
+}
+
+export async function buildPartitionedSupplementIndex(
+  store: Parameters<typeof buildSourceIndex>[0], source: Parameters<typeof buildSourceIndex>[1],
+  parts: readonly Uint8Array[], revision: string, seeds: readonly ChannelSeed[],
+  heartbeat: () => Promise<unknown>
+): Promise<GeneratedSourceIndex> {
+  if (parts.length === 1) return await buildSourceIndex(store, source, parts[0]!, revision, seeds);
+  checkGeneratedXMLPartitionBudget(parts, supplementPartBytes(source));
+  const combined: GeneratedSourceIndex = {
+    sourceID: source.id, sourceRevision: revision, entries: [], programmeCount: 0,
+    shardCount: 0, declaredXMLTVChannelIDs: []
+  };
+  const keys = new Set<string>();
+  for (const xml of parts) {
+    await heartbeat();
+    const index = await buildSourceIndex(store, source, xml, revision, []);
+    for (const entry of index.entries) {
+      if (keys.has(entry.xmltvChannelID)) throw new Error("supplement_generated_xml_duplicate_channel");
+      keys.add(entry.xmltvChannelID);
+      combined.entries.push(entry);
+    }
+    combined.declaredXMLTVChannelIDs!.push(...index.declaredXMLTVChannelIDs!);
+    combined.programmeCount += index.programmeCount;
+    combined.shardCount += index.shardCount;
+  }
+  if (combined.programmeCount > 1_000_000) throw new Error("source_programme_count_exceeded");
+  // Recompute identity matches globally. Splitting the input must not hide an
+  // ambiguity between identities in different files or alter the public IDs.
+  return reprojectSourceIndex(combined, seeds)!;
 }
 
 /** Only staged public collection is consumed. This entry point has no HTTP
@@ -218,7 +262,7 @@ export async function runSupplementPublisher(options: {
       || !parsePublicSourceLocalXMLTVChannelID(options.sourceLocalProbeCandidateKey))) {
     throw new Error("supplement_source_local_probe_requires_local_store");
   }
-  const { xmlBySource, validUntil } = prepareSupplementXML(options, namespace, Date.parse(now), localOnly);
+  const { xmlPartsBySource, validUntil } = prepareSupplementXML(options, namespace, Date.parse(now), localOnly);
   const stage = parse(options.stageBytes) as { rows: Array<{
     externalIdentity?: ChannelSeed["identity"]; xmltvChannelID: string; displayNames: string[];
   }> };
@@ -288,16 +332,16 @@ export async function runSupplementPublisher(options: {
     const statuses: PublicEpgSourceStatus[] = [];
     let parsedSources = 0, reusedSources = 0;
     const activeSources = extended || options.localBulkAcceptance
-      ? [...publicEpgGrabberSources, ...publicEpgLocalBulkSources.filter((source) => xmlBySource.has(source.id)
+      ? [...publicEpgGrabberSources, ...publicEpgLocalBulkSources.filter((source) => xmlPartsBySource.has(source.id)
         || current?.manifest.sources.some((prior) => prior.sourceID === source.id)),
         ...(namespace === "v5" ? publicEpgProviderEditionSources : [])]
       : publicEpgGrabberSources;
     for (const source of activeSources) {
       await heartbeat.renew();
-      const xml = xmlBySource.get(source.id);
+      const parts = xmlPartsBySource.get(source.id);
       const priorStatus = current?.manifest.sources.find((status) => status.sourceID === source.id);
       const old = priorChannels.filter((channel) => channel.sourceID === source.id);
-      if (!xml) {
+      if (!parts) {
         // Older v4 XML may contain boundary-crossing programmes. Never
         // extend its previous receipt fence when this source did not renew.
         const priorCoversPublication = !validUntil || (current?.manifest.validUntil !== undefined
@@ -307,11 +351,12 @@ export async function runSupplementPublisher(options: {
         } else statuses.push({ sourceID: source.id, sourceRevision: null, status: "unavailable", lastGoodAt: null });
         continue;
       }
-      const revision = sha256(xml);
+      const revision = parts.length === 1 ? sha256(parts[0]!)
+        : sha256(stableJSON({ generatedXMLParts: parts.map((part) => sha256(part)) }));
       if (old.length && priorStatus?.sourceRevision === revision) {
         channels.push(...old); statuses.push({ ...priorStatus, status: "ready" }); reusedSources++;
       } else {
-        const index = await buildSourceIndex(store, source, xml, revision, seeds);
+        const index = await buildPartitionedSupplementIndex(store, source, parts, revision, seeds, () => heartbeat.renew());
         if (index.entries.some((entry) => !isSourceLocalProgrammeChannel(entry) && !entry.externalIdentity)) {
           throw new Error("supplement_identity_not_proven");
         }

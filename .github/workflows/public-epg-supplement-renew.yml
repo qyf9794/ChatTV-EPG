@@ -215,8 +215,8 @@ jobs:
           const readOptional = (file) => existsSync(root + file) ? readFileSync(root + file) : undefined;
           const expanded = { stageBytes: readFileSync(root + "stage.json"), rosterBytes: readFileSync(root + "roster.json") };
           const results = { v3: prepareSupplementXML({ stageBytes: readFileSync(root + "released-v3-stage.json"),
-            rosterBytes: readFileSync("../../tools/public-epg-grabber-pilot/priority-candidates.json") }, "v3", now).xmlBudgetAdjustments,
-            v4: prepareSupplementXML(expanded, "v4", now).xmlBudgetAdjustments };
+            rosterBytes: readFileSync("../../tools/public-epg-grabber-pilot/priority-candidates.json") }, "v3", now).partitionedSourceBytes,
+            v4: prepareSupplementXML(expanded, "v4", now).partitionedSourceBytes };
           if (process.env.VALIDATE_PROVIDER_EDITIONS_V5 === "true") {
             const rakutenStageBytes = readOptional("rakuten-it.json"), plutoItalyStageBytes = readOptional("pluto-it.json");
             if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true" && (!rakutenStageBytes || !plutoItalyStageBytes))
@@ -224,14 +224,14 @@ jobs:
             const v5 = prepareSupplementXML({ ...expanded, rakutenStageBytes, plutoItalyStageBytes }, "v5", now);
             if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true") {
               for (const [provider, edition] of [["pluto.tv", "62e7fa5ab5062e0007dcf97d"], ["rakuten.tv", "bbc-series-it"]]) {
-                const xml = v5.xmlBySource.get("iptv-org:grabber:" + provider);
-                if (!xml || !new TextDecoder().decode(xml).includes("<programme channel=\"" + "source-local:" + provider + ":it:" + edition + "\""))
+                const parts = v5.xmlPartsBySource.get("iptv-org:grabber:" + provider);
+                if (!parts?.some((xml) => new TextDecoder().decode(xml).includes("<programme channel=\"" + "source-local:" + provider + ":it:" + edition + "\"")))
                   throw new Error("required_public_edition_airings_missing:" + provider);
               }
             }
-            results.v5 = v5.xmlBudgetAdjustments;
+            results.v5 = v5.partitionedSourceBytes;
           }
-          console.log(JSON.stringify({ allRequestedStagesValid: true, xmlBudgetAdjustments: results }));'
+          console.log(JSON.stringify({ allRequestedStagesValid: true, partitionedSourceBytes: results }));'
       - name: Publish isolated expanded v4 and compatible v3 snapshots
         working-directory: supplement/backend
         run: |

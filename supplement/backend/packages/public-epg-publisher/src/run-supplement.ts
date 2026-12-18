@@ -84,8 +84,8 @@ try {
   const inputs = { stageBytes, rosterBytes, rakutenStageBytes, plutoItalyStageBytes,
     localBulkAcceptance: localBulkRosterPath !== undefined, sourceLocalProbeCandidateKey, sourceLocalCacheAssembly };
   // Validate the final provider merge, not just intermediate files, before creating the production transport.
-  const { xmlBudgetAdjustments } = prepareSupplementXML(inputs, namespace, Date.now(), localStorePath !== undefined);
-  if (xmlBudgetAdjustments.length) process.stdout.write(JSON.stringify({ xmlBudgetAdjustments }) + "\n");
+  const { partitionedSourceBytes } = prepareSupplementXML(inputs, namespace, Date.now(), localStorePath !== undefined);
+  if (partitionedSourceBytes.length) process.stdout.write(JSON.stringify({ partitionedSourceBytes }) + "\n");
   const base = localStorePath !== undefined ? new LocalObjectStore(resolve(localStorePath)) : r2StoreFromEnvironment();
   if ("close" in base) close = () => base.close();
   result = await runSupplementPublisher({ store: new SupplementPublicEPGObjectStore(base, namespace), ...inputs,

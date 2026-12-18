@@ -11,7 +11,7 @@ export const PRIORITY_POOL_QUOTA = 2;
 export const MAX_CONCURRENT_REQUESTS = 1;
 export const MIN_REQUEST_START_SPACING_MS = 1_000;
 // Internal renewal JSON handoff; match the publisher and Python renewal reader.
-export const MAX_STAGE_BYTES = 20 * 1024 * 1024;
+export const MAX_STAGE_BYTES = 32 * 1024 * 1024;
 export const MAX_CACHE_BYTES = 64 * 1024 * 1024;
 export const MAX_REPORT_BYTES = 4 * 1024 * 1024;
 

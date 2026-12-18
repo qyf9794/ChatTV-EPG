@@ -40,7 +40,7 @@ function roster() {
 }
 const encode = (value: unknown) => new TextEncoder().encode(JSON.stringify(value));
 
-test("the internal programme JSON publisher accepts 20 MiB and rejects one byte over", () => {
+test("the internal programme JSON publisher accepts 32 MiB and rejects one byte over", () => {
   const payload = Buffer.from(encode(stage()));
   const stageWithLength = (size: number) => {
     const result = Buffer.alloc(size, 32);
@@ -48,7 +48,7 @@ test("the internal programme JSON publisher accepts 20 MiB and rejects one byte 
     return result;
   };
   const rosterBytes = encode(roster());
-  const limit = 20 * 1024 * 1024;
+  const limit = 32 * 1024 * 1024;
   assert.deepEqual(grabberStageXML(stageWithLength(limit), rosterBytes, now),
     grabberStageXML(payload, rosterBytes, now));
   assert.throws(() => grabberStageXML(stageWithLength(limit + 1), rosterBytes, now),
