@@ -75,3 +75,10 @@ files, credentials, or runtime caches into this repository.
   entries are verified. Disable the former app-repository schedule before
   setting this variable to `true`. This keeps one scheduled writer. All
   published namespaces, client URLs and fallback behavior are unchanged.
+
+The supplement release handoff allows 32 MiB of validated internal JSON.
+Each generated XML input is partitioned at channel boundaries against the
+source's existing parser limit (at most 16 MiB per part) with bounded
+aggregate work. Indexing recomputes channel identity across all parts and
+rejects repeated channel keys. This does not change upstream requests,
+client XML shard limits, published keys, or namespace URLs.

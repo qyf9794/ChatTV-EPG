@@ -37,3 +37,44 @@ export function boundGeneratedXML(sourceID: string, body: string): {
   if (xml.byteLength !== bytes) throw new Error("grabber_xml_size_invalid");
   return { xml, adjustment: { sourceID, originalBytes, bytes, descriptionsOmitted: count } };
 }
+
+
+export type GeneratedChannelXML = { channel: string; programmes: string[] };
+export const MAX_GENERATED_SOURCE_XML_BYTES = 64 * 1024 * 1024;
+export const MAX_GENERATED_SOURCE_XML_PARTS = 8;
+
+export function checkGeneratedXMLPartitionBudget(parts: readonly Uint8Array[], maximumPartBytes = MAX_SOURCE_XML_BYTES): void {
+  if (!parts.length || parts.length > MAX_GENERATED_SOURCE_XML_PARTS
+    || parts.some((part) => !part.byteLength || part.byteLength > maximumPartBytes)
+    || parts.reduce((total, part) => total + part.byteLength, 0) > MAX_GENERATED_SOURCE_XML_BYTES) {
+    throw new Error("supplement_generated_xml_partition_budget");
+  }
+}
+
+/** Whole channels are partitioned deterministically. This is only for already
+ * validated generated supplement markup; public HTTP and client shard caps do not change. */
+export function partitionGeneratedChannelXML(rows: readonly GeneratedChannelXML[], maximumPartBytes = MAX_SOURCE_XML_BYTES): Uint8Array[] {
+  const encoder = new TextEncoder(), overhead = encoder.encode(XML_HEADER + XML_FOOTER).byteLength;
+  const result: Uint8Array[] = [];
+  let channels: string[] = [], programmes: string[] = [], bytes = overhead, total = 0;
+  const flush = () => {
+    if (!channels.length) return;
+    const xml = encoder.encode(XML_HEADER + channels.join("") + programmes.join("") + XML_FOOTER);
+    total += xml.byteLength;
+    if (xml.byteLength !== bytes || result.length >= MAX_GENERATED_SOURCE_XML_PARTS || total > MAX_GENERATED_SOURCE_XML_BYTES) {
+      throw new Error("supplement_generated_xml_partition_budget");
+    }
+    result.push(xml);
+    channels = []; programmes = []; bytes = overhead;
+  };
+  for (const row of rows) {
+    const shows = row.programmes.join("");
+    const size = encoder.encode(row.channel + shows).byteLength;
+    if (size + overhead > maximumPartBytes) throw new Error("supplement_generated_xml_channel_budget");
+    if (bytes + size > maximumPartBytes) flush();
+    channels.push(row.channel); programmes.push(shows); bytes += size;
+  }
+  flush();
+  checkGeneratedXMLPartitionBudget(result, maximumPartBytes);
+  return result;
+}

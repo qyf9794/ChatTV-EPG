@@ -1,5 +1,5 @@
 import { publicEpgGrabberSources, publicEpgLocalBulkSources } from "./sources.js";
-import { boundGeneratedXML, XML_HEADER, XML_FOOTER, type XMLBudgetAdjustment } from "./generated-xml-budget.js";
+import { boundGeneratedXML, MAX_SOURCE_XML_BYTES, XML_HEADER, XML_FOOTER, partitionGeneratedChannelXML, type GeneratedChannelXML, type XMLBudgetAdjustment } from "./generated-xml-budget.js";
 import { sha256 } from "./encoding.js";
 import { programmeArtworkMarkup, safeProgrammeArtworkURL } from "./xmltv.js";
 import { PUBLIC_EPG_LOCAL_BASE_REPROJECTION, PUBLIC_SOURCE_LOCAL_MARKETS, publicSourceLocalXMLTVChannelID, validPublicSourceLocalIdentity,
@@ -8,7 +8,7 @@ import { PUBLIC_EPG_LOCAL_BASE_REPROJECTION, PUBLIC_SOURCE_LOCAL_MARKETS, public
 const UPSTREAM_COMMIT = "3feb97ea3c6b1d5e8eaee468e55ff29392c74269";
 const DAY = 86_400_000;
 // Internal renewal JSON, not a public XML or device download allowance.
-export const MAX_STAGE_BYTES = 20 * 1024 * 1024;
+export const MAX_STAGE_BYTES = 32 * 1024 * 1024;
 const MAX_SOURCE_LOCAL_CANDIDATES = 1536;
 const PROGRAMME_FIELDS = new Set(["startMilliseconds", "endMilliseconds", "title", "language", "description", "artworkURL", "artworkType"]);
 const SOURCE_LOCAL_AUDIT_POLICY = "all-valid-blank-xmltv-id-rows-from-eight-pinned-pluto-market-files";
@@ -54,6 +54,7 @@ export type GrabberStageOptions = {
   releasedV3?: boolean;
   /** Keep Italy tuples out of legacy buckets and replace direct placeholders with a fixed market guide. */
   omitPlutoItaly?: boolean;
+  generatedPartLimits?: ReadonlyMap<string, number>;
   sourceLocalProbeCandidateKey?: string;
   /** Local-only cache assembly is separately authorized by runSupplementPublisher. */
   sourceLocalCacheAssembly?: boolean;
@@ -301,7 +302,7 @@ export function grabberStagePublication(bytes: Uint8Array, rosterBytes: Uint8Arr
     }
     horizon = Math.min(now + DAY, coreEnd >= now + 6 * 3_600_000 ? coreEnd : latestEnd);
   }
-  const groups = new Map<string, { channels: string[]; programmes: string[] }>();
+  const groups = new Map<string, GeneratedChannelXML[]>();
   const bulkSourceIDs = new Set<string>(options.localBulkAcceptance
     ? publicEpgLocalBulkSources.map((source) => source.id) : []);
   const identities = new Set<string>();
@@ -381,8 +382,7 @@ export function grabberStagePublication(bytes: Uint8Array, rosterBytes: Uint8Arr
     if (!Number.isFinite(collected) || collected > now + 60_000 || now - collected > 36 * 60 * 60_000
       || !Number.isFinite(start) || !Number.isFinite(end) || end - start !== DAY
       || end <= now || start > now + DAY) throw new Error("grabber_window_invalid");
-    const group = groups.get(raw.sourceID) ?? { channels: [], programmes: [] };
-    const before = group.programmes.length;
+    const programmes: string[] = [];
     for (const item of raw.programmeIntervals) {
       if (!record(item) || Object.keys(item).some((key) => !PROGRAMME_FIELDS.has(key))
         || !string(item.title) || !Number.isSafeInteger(item.startMilliseconds)
@@ -405,22 +405,33 @@ export function grabberStagePublication(bytes: Uint8Array, rosterBytes: Uint8Arr
       const artworkURL = item.artworkURL === undefined ? null : safeProgrammeArtworkURL(item.artworkURL);
       const artworkType = isStagedArtworkType(item.artworkType) ? item.artworkType : undefined;
       const artwork = artworkURL ? programmeArtworkMarkup({ artworkURL, artworkType }) : "";
-      group.programmes.push(`<programme channel="${escape(identity)}" start="${timestamp(item.startMilliseconds)}"`
+      programmes.push(`<programme channel="${escape(identity)}" start="${timestamp(item.startMilliseconds)}"`
         + ` stop="${timestamp(item.endMilliseconds)}"><title${language}>${escape(item.title)}</title>`
         + `${description}${artwork}</programme>`);
     }
-    if (group.programmes.length === before) continue;
-    group.channels.push(`<channel id="${escape(identity)}">`
-      + raw.displayNames.map((name) => `<display-name>${escape(name as string)}</display-name>`).join("") + "</channel>");
+    if (programmes.length === 0) continue;
+    const channel = `<channel id="${escape(identity)}">`
+      + raw.displayNames.map((name) => `<display-name>${escape(name as string)}</display-name>`).join("") + "</channel>";
+    const group = groups.get(raw.sourceID) ?? [];
+    group.push({ channel, programmes });
     groups.set(raw.sourceID, group);
   }
   const xmlBudgetAdjustments: XMLBudgetAdjustment[] = [];
-  const xmlBySource = new Map<string, Uint8Array>([...groups].map(([id, group]) => {
-    const { xml, adjustment } = boundGeneratedXML(id, XML_HEADER + group.channels.join("") + group.programmes.join("") + XML_FOOTER);
+  const xmlBySource = new Map<string, Uint8Array>(), partitionedSources = new Map<string, Uint8Array[]>();
+  for (const [id, group] of groups) {
+    if (options.generatedPartLimits) {
+      const limit = options.generatedPartLimits.get(id);
+      if (!limit || limit > MAX_SOURCE_XML_BYTES) throw new Error("supplement_generated_xml_part_limit_invalid");
+      partitionedSources.set(id, partitionGeneratedChannelXML(group, limit));
+      continue;
+    }
+    const { xml, adjustment } = boundGeneratedXML(id, XML_HEADER
+      + group.map((row) => row.channel).join("") + group.flatMap((row) => row.programmes).join("") + XML_FOOTER);
     if (adjustment) xmlBudgetAdjustments.push(adjustment);
-    return [id, xml] as const;
-  }));
-  return { xmlBySource, xmlBudgetAdjustments, validUntil: horizon === undefined ? undefined : new Date(horizon).toISOString() };
+    xmlBySource.set(id, xml);
+  }
+  return { xmlBySource, partitionedSources, xmlBudgetAdjustments,
+    validUntil: horizon === undefined ? undefined : new Date(horizon).toISOString() };
 }
 
 function validSinglePublicGuideProof(raw: Record<string, unknown>): boolean {
