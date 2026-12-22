@@ -312,9 +312,14 @@ class RenewalTest(unittest.TestCase):
         self.assertIn("PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED", workflow)
         self.assertIn("default: stage-only", workflow)
         validation_step = "      - name: Validate all requested programme graphs before credentials"
-        publish_step = "      - name: Publish isolated expanded v4 and compatible v3 snapshots"
+        publish_step = "      - name: Publish isolated expanded v4 snapshot"
         self.assertLess(workflow.index(validation_step), workflow.index("secrets."))
         preflight = workflow.split(validation_step, 1)[1].split(publish_step, 1)[0]
+        self.assertIn("id: preflight", preflight)
+        for title in ("Publish compatible v3 snapshot", "Publish isolated v5 provider editions"):
+            step = workflow.split("      - name: " + title, 1)[1].split("      - name:", 1)[0]
+            self.assertIn("!cancelled() && steps.preflight.outcome == 'success'", step.split("working-directory:", 1)[0])
+            self.assertNotIn("continue-on-error", step)
         self.assertNotIn("secrets.", preflight)
         self.assertIn('}, "v3", now)', preflight)
         self.assertIn('prepareSupplementXML(expanded, "v4", now)', preflight)

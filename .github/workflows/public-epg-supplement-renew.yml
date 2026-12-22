@@ -203,6 +203,7 @@ jobs:
         run: pnpm install --frozen-lockfile --filter @vocaltv/public-epg-publisher...
         working-directory: supplement/backend
       - name: Validate all requested programme graphs before credentials
+        id: preflight
         working-directory: supplement/backend/packages/public-epg-publisher
         env:
           VALIDATE_PROVIDER_EDITIONS_V5: ${{ github.event_name == 'schedule' || inputs.provider_editions_v5 == true }}
@@ -232,12 +233,23 @@ jobs:
             results.v5 = v5.partitionedSourceBytes;
           }
           console.log(JSON.stringify({ allRequestedStagesValid: true, partitionedSourceBytes: results }));'
-      - name: Publish isolated expanded v4 and compatible v3 snapshots
+      - name: Publish isolated expanded v4 snapshot
         working-directory: supplement/backend
         run: |
           pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
             --stage-file "$RUNNER_TEMP/epg-auto/output/stage.json" \
             --extended-v4-roster "$RUNNER_TEMP/epg-auto/output/roster.json"
+        env:
+          EPG_PUBLISHER_R2_ACCOUNT_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCOUNT_ID }}
+          EPG_PUBLISHER_R2_BUCKET: ${{ secrets.EPG_PUBLISHER_R2_BUCKET }}
+          EPG_PUBLISHER_R2_ACCESS_KEY_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCESS_KEY_ID }}
+          EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
+
+      - name: Publish compatible v3 snapshot
+        if: >-
+          ${{ !cancelled() && steps.preflight.outcome == 'success' }}
+        working-directory: supplement/backend
+        run: |
           pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
             --stage-file "$RUNNER_TEMP/epg-auto/output/released-v3-stage.json"
         env:
@@ -247,7 +259,9 @@ jobs:
           EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
 
       - name: Publish isolated v5 provider editions
-        if: github.event_name == 'schedule' || inputs.provider_editions_v5 == true
+        if: >-
+          ${{ !cancelled() && steps.preflight.outcome == 'success' &&
+          (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) }}
         working-directory: supplement/backend
         run: |
           args=(
