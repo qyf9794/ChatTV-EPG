@@ -243,6 +243,33 @@ class RenewalTest(unittest.TestCase):
         self.assertEqual(result["extendedFreshRows"], 1)
         self.assertEqual(json.loads((self.root / "cache/extended.json").read_bytes())["schemaVersion"], 2)
 
+    def test_blue_current_batches_survive_rotation_and_still_respect_cooldown(self):
+        candidates = json.loads((renewal.PRESETS / "expanded-candidates.json").read_bytes())["candidates"]
+        plan = list(renewal.extra_plan(NOW, candidates))
+        today = [r for r in plan if r[0] == "tv.blue.ch" and r[1].startswith(NOW.strftime("%Y%m%d-"))]
+        self.assertEqual(len(today), 2)
+        attempts = {renewal.request_key(r): {"at": renewal.iso(NOW)} for r in today}
+        self.assertEqual(renewal.ordered_plan(plan, attempts, NOW)[:2], today)
+        blue = [c for c in candidates if c["site"] == "tv.blue.ch"]
+        renewal.write_json(self.root / "cache/extended.json", {"schemaVersion": 2, "rows": [],
+                           "hostCooldowns": {"tv.blue.ch": renewal.iso(NOW + timedelta(hours=1))}})
+        self.assertEqual(self.run_probe(blue)["extendedRequestAttempts"], 0)
+
+    def test_future_only_response_keeps_current_cached_airing_deferred(self):
+        c = candidate()
+        cached = covered_row(c)
+        cached["programmeIntervals"] = cached["programmeIntervals"][:1]
+        renewal.write_json(self.root / "cache/extended.json", {"schemaVersion": 2, "rows": [cached]})
+        future = int(NOW.timestamp() * 1000) + 12 * 3600_000
+        evidence = {(c["site"], c["siteID"]): ({(future, future + 3600_000, "Tomorrow")},
+                    {"bulk": {"digest": "b" * 64, "bytes": 100, "retrievedUTC": renewal.iso(NOW)}})}
+        with patch.object(renewal, "rows_from_receipts", return_value=(evidence, {}, {})):
+            result = self.run_probe([c], self.body_fetch([c]))
+        self.assertEqual(result["extendedFreshRows"], 0)
+        stage = json.loads((self.root / "out/stage.json").read_bytes())
+        self.assertEqual(stage["rows"], [cached])
+        self.assertEqual(stage["deferredCandidateKeys"], [c["xmltvChannelID"]])
+
     def test_request_rotation_prefers_unattempted_paths(self):
         requests = [("watchyour.tv", str(i), "/fixed/" + str(i)) for i in range(5)]
         attempted = {renewal.request_key(r): {"at": renewal.iso(NOW)} for r in requests[:2]}
