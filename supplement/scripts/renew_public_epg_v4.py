@@ -220,10 +220,27 @@ def extra_plan(now, candidates):
         yield from collector.single_guide_plan(now, candidates, site, provider_now=now)
 
 
-def ordered_plan(requests, attempts):
+def ordered_plan(requests, attempts, now=None):
     # Batch first, then oldest attempted path. Paths are fixed public registry data.
     unique = list(dict.fromkeys(requests))
-    return sorted(unique, key=lambda r: (r[0] in SINGLE_SITES, attempts.get(request_key(r), {}).get("at", ""), r[0], r[1]))
+    # A previously attempted calendar path can otherwise fall behind all
+    # tomorrow-only paths. Prioritize the two current Blue batches only for
+    # missing coverage. The fetch loop still enforces cooldowns and all caps.
+    today = now.strftime("%Y%m%d-") if now is not None else None
+
+    def rank(request):
+        site, key, _ = request
+        current_blue = site == "tv.blue.ch" and today is not None and key.startswith(today)
+        return (site in SINGLE_SITES, not current_blue,
+                attempts.get(request_key(request), {}).get("at", ""), site, key)
+
+    return sorted(unique, key=rank)
+
+
+def airing_now(row, now):
+    instant = now.timestamp() * 1000
+    return any(p["startMilliseconds"] <= instant < p["endMilliseconds"] for p in row["programmeIntervals"])
+
 
 
 def request_key(request):
@@ -358,7 +375,7 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
     receipts_dir.mkdir(mode=0o700, exist_ok=True)
     base_dir = output_dir / "base"
     base_dir.mkdir(mode=0o700, exist_ok=True)
-    pending = deque(ordered_plan(extra_plan(now, missing), attempts))
+    pending = deque(ordered_plan(extra_plan(now, missing), attempts, now))
     receipts, tried_sites, stopped, host_counts = [], set(), set(), Counter()
     requests, batch_requests, charged_bytes, response_bytes = 0, 0, 0, 0
     started = time.monotonic()
@@ -449,9 +466,17 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
             # Retrieval happens after the frozen window start, potentially many
             # minutes later. Freshness must use the observation clock, while
             # programme clipping keeps the original common target window.
-            if usable_row(row, candidate, observed_clock()):
-                rows[candidate["xmltvChannelID"]] = row
-                fresh.add(candidate["xmltvChannelID"])
+            observed = observed_clock()
+            key = candidate["xmltvChannelID"]
+            if usable_row(row, candidate, observed):
+                # A tomorrow-only response must not displace a verified current
+                # airing. Keep its original observation and expiry, still deferred.
+                prior = rows.get(key)
+                if (prior and usable_row(prior, candidate, observed) and airing_now(prior, observed)
+                        and not airing_now(row, observed)):
+                    continue
+                rows[key] = row
+                fresh.add(key)
     # Collection and handoff to the publisher take time. Retire receipts
     # near expiry from this projection only, with explicit deferred accounting.
     cutoff = observed_clock() + timedelta(minutes=30)
