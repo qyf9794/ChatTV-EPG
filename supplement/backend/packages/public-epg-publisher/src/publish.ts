@@ -213,6 +213,22 @@ export class BudgetedObjectStore implements VerifiedArtifactStore, RetentionObje
     if (this.usage.httpBytes > this.limits.maxHTTPBytes) throw new Error("publisher_http_byte_budget_exceeded");
   }
 
+  private async readR2<T>(read: () => Promise<T>): Promise<T> {
+    for (let attempt = 1; ; attempt++) {
+      if (this.usage.r2Gets >= this.limits.maxR2GetRequests) throw new Error("publisher_r2_get_budget_exceeded");
+      this.usage.r2Gets += 1;
+      this.reportR2Progress();
+      try {
+        return await read();
+      } catch (error) {
+        // Retry only transient R2 responses. Validation and authorization failures stay fatal.
+        if (attempt >= 3 || !(error instanceof Error)
+          || !/^r2_get_failed:(?:408|429|500|502|503|504):[A-Za-z_]{1,64}$/u.test(error.message)) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 100 * attempt));
+      }
+    }
+  }
+
   async get(key: string, maximumBytes?: number): Promise<Uint8Array | null> {
     // A content-addressed object just acknowledged by R2 is immutable in this
     // run. Reuse its bytes; consumers still validate hash, size and structure.
@@ -220,20 +236,14 @@ export class BudgetedObjectStore implements VerifiedArtifactStore, RetentionObje
       const cached = this.getCachedObject(key, maximumBytes ?? 64 * 1024 * 1024);
       if (cached) return cached;
     }
-    this.usage.r2Gets += 1;
-    if (this.usage.r2Gets > this.limits.maxR2GetRequests) throw new Error("publisher_r2_get_budget_exceeded");
-    this.reportR2Progress();
-    const value = await this.inner.get(key, maximumBytes);
+    const value = await this.readR2(() => this.inner.get(key, maximumBytes));
     this.recordRead(value?.byteLength ?? 0);
     if (value) this.cacheObject(key, value);
     return value;
   }
 
   async getWithETag(key: string, maximumBytes: number): Promise<{ value: Uint8Array; etag: string } | null> {
-    this.usage.r2Gets += 1;
-    if (this.usage.r2Gets > this.limits.maxR2GetRequests) throw new Error("publisher_r2_get_budget_exceeded");
-    this.reportR2Progress();
-    const value = await this.inner.getWithETag(key, maximumBytes);
+    const value = await this.readR2(() => this.inner.getWithETag(key, maximumBytes));
     this.recordRead(value?.value.byteLength ?? 0);
     if (value) this.cacheObject(key, value.value);
     return value;

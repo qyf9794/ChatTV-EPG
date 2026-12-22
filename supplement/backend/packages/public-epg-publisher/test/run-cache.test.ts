@@ -50,3 +50,35 @@ test("incomplete inventory never authorizes skipping a read", async () => {
     assert.equal(store.isKnownMissingImmutableObject("public-epg/v1/objects/" + "a".repeat(64) + ".json.gz"), false);
   } finally { store.closeCache(); }
 });
+
+test("transient R2 reads retry within the original GET budget, including ETag reads", async () => {
+  const base = new MemoryObjectStore();
+  const store = new BudgetedObjectStore(base, { ...PUBLISHER_RUN_LIMITS, maxR2GetRequests: 5 });
+  let calls = 0;
+  const read = async () => {
+    if (++calls % 2) throw new Error("r2_get_failed:500:InternalError");
+    return null;
+  };
+  base.get = read;
+  base.getWithETag = read;
+  try {
+    assert.equal(await store.get("missing"), null);
+    assert.equal(await store.getWithETag("state", 1024), null);
+    await assert.rejects(store.get("missing"), /publisher_r2_get_budget_exceeded/);
+    assert.equal(calls, 5);
+    assert.equal(store.usage.r2Gets, 5);
+  } finally { store.closeCache(); }
+});
+
+test("R2 GET retries are bounded and permanent errors fail immediately", async () => {
+  const base = new MemoryObjectStore();
+  const store = new BudgetedObjectStore(base, PUBLISHER_RUN_LIMITS);
+  try {
+    base.get = async () => { throw new Error("r2_get_failed:503:SlowDown"); };
+    await assert.rejects(store.get("missing"), /503:SlowDown/);
+    assert.equal(store.usage.r2Gets, 3);
+    base.get = async () => { throw new Error("r2_get_failed:403:AccessDenied"); };
+    await assert.rejects(store.get("missing"), /403:AccessDenied/);
+    assert.equal(store.usage.r2Gets, 4);
+  } finally { store.closeCache(); }
+});

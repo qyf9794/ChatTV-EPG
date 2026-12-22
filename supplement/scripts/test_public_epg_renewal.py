@@ -303,25 +303,61 @@ class RenewalTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest_invalid"):
             renewal.validate_extension_preset(json.dumps(extra).encode())
 
+    def test_released_and_expanded_projection_fail_independently(self):
+        output = self.root / "out"
+        with patch.object(renewal, "fixed_roster", side_effect=ValueError("broken expanded roster")):
+            renewal.release_v3(self.core_stage, output)
+        self.assertTrue((output / "released-v3-stage.json").exists())
+        with patch.object(renewal, "project_released_v3", side_effect=ValueError("broken v3")), \
+             patch.object(renewal, "fixed_roster", return_value=(self.core, self.core, [], {})):
+            renewal.renew(self.root, self.core_stage, self.root / "cache", output,
+                          cache_only=True, expanded_only=True)
+        self.assertTrue((output / "stage.json").exists())
+
+    def test_publish_matrix_invokes_one_writer_and_propagates_its_failure(self):
+        workflow = (renewal.ROOT.parent / ".github/workflows/public-epg-supplement-renew.yml").read_text()
+        block = workflow.split("      - name: Publish selected snapshot", 1)[1]
+        script = block.split("        run: |\n", 1)[1].split("        env:", 1)[0]
+        stub = self.root / "pnpm"
+        stub.write_text('#!/bin/bash\nprintf "%s\\n" "$@"\nif [[ "$NAMESPACE" == v3 ]]; then exit 17; fi\n')
+        stub.chmod(0o755)
+        output = self.root / "epg-auto/output"
+        output.mkdir(parents=True)
+        for name in ("pluto-it.json", "rakuten-it.json"):
+            (output / name).touch()
+        for version in ("v3", "v4", "v5"):
+            result = subprocess.run(["bash", "-e", "-c", script], capture_output=True, text=True,
+                                    env={**os.environ, "NAMESPACE": version, "RUNNER_TEMP": str(self.root),
+                                         "PATH": str(self.root) + os.pathsep + os.environ["PATH"]})
+            self.assertEqual(result.returncode, 17 if version == "v3" else 0)
+            self.assertEqual(result.stdout.count("src/run-supplement.ts"), 1)
+            self.assertEqual("released-v3-stage.json" in result.stdout, version == "v3")
+            self.assertEqual("--extended-v4-roster" in result.stdout, version != "v3")
+            for flag in ("--provider-editions-v5", "--pluto-italy-stage-file", "--rakuten-stage-file"):
+                self.assertEqual(flag in result.stdout, version == "v5")
+
     def test_workflow_keeps_collection_secret_free_and_serializes_legacy_collector(self):
         workflow = (renewal.ROOT.parent / ".github/workflows/public-epg-supplement-renew.yml").read_text()
         collect = workflow.split("  collect:", 1)[1].split("  publish:", 1)[0]
         self.assertNotIn("secrets.", collect)
         self.assertIn("group: public-epg-grabber-pilot", workflow)
-        self.assertIn("group: public-epg-expanded-v4", workflow)
+        self.assertIn("group: public-epg-expanded-${{ matrix.namespace }}", workflow)
         self.assertIn("PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED", workflow)
         self.assertIn("default: stage-only", workflow)
-        validation_step = "      - name: Validate all requested programme graphs before credentials"
-        publish_step = "      - name: Publish isolated expanded v4 and compatible v3 snapshots"
-        self.assertLess(workflow.index(validation_step), workflow.index("secrets."))
-        preflight = workflow.split(validation_step, 1)[1].split(publish_step, 1)[0]
+        publish = workflow.split("  publish:", 1)[1]
+        self.assertIn("fail-fast: false", publish)
+        self.assertIn("""'["v3","v4","v5"]' || '["v3","v4"]'""", publish)
+        self.assertIn("needs.collect.outputs[matrix.namespace]", publish)
+        self.assertNotIn("continue-on-error", publish)
+        self.assertIn("--expanded-only", collect)
+        self.assertIn("--v3-only", collect)
+        preflight, writer = publish.split("      - name: Publish selected snapshot", 1)
         self.assertNotIn("secrets.", preflight)
-        self.assertIn('}, "v3", now)', preflight)
-        self.assertIn('prepareSupplementXML(expanded, "v4", now)', preflight)
-        self.assertIn('}, "v5", now)', preflight)
-        self.assertIn("VALIDATE_PROVIDER_EDITIONS_V5", preflight)
+        self.assertIn("prepareSupplementXML(input, namespace, Date.now())", preflight)
+        self.assertIn('if (namespace === "v5")', preflight)
+        self.assertEqual(writer.count("src/run-supplement.ts"), 1)
+        self.assertIn("EPG_PUBLISHER_R2_BUCKET", writer)
         self.assertIn("required_public_edition_airings_missing", preflight)
-        self.assertNotIn("output/*.json", collect)
         self.assertIn('readOptional("pluto-it.json")', preflight)
         self.assertIn('readOptional("rakuten-it.json")', preflight)
         self.assertNotIn("--released-v3", collect)
