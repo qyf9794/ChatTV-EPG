@@ -82,3 +82,11 @@ source's existing parser limit (at most 16 MiB per part) with bounded
 aggregate work. Indexing recomputes channel identity across all parts and
 rejects repeated channel keys. This does not change upstream requests,
 client XML shard limits, published keys, or namespace URLs.
+
+Supplement renewal shares one bounded core collection. The released v3
+projection and the expanded input for v4/v5 are produced independently.
+Only v5 uses Italy edition receipts. Each namespace runs its own preflight
+and publisher with a separate concurrency key and timeout. A failed matrix
+job stays red without cancelling its siblings. Rerun only failed jobs while
+their receipts are valid, or start a fresh collection after expiry. Shared
+core or artifact service failures can still affect all consumers.

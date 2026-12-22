@@ -36,6 +36,10 @@ defaults:
 
 jobs:
   collect:
+    outputs:
+      v3: ${{ steps.released.outcome }}
+      v4: ${{ steps.expanded.outcome }}
+      v5: ${{ steps.expanded.outcome == 'success' && steps.editions.outcome != 'failure' && steps.edition_setup.outcome != 'failure' && 'success' || 'failure' }}
     if: >-
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
       (github.event_name != 'schedule' || vars.PUBLIC_EPG_SUPPLEMENT_SCHEDULE_ENABLED == 'true')
@@ -125,10 +129,14 @@ jobs:
           fi
           node backend/tools/public-epg-grabber-pilot/supplement-runner.mjs "${collector_args[@]}" > /dev/null
       - name: Grab only fixed-roster extended snapshot gaps
+        id: expanded
+        timeout-minutes: 35
+        continue-on-error: true
         env:
           CACHE_ONLY: ${{ inputs.cache_only || false }}
         run: |
           extension_args=(
+            --expanded-only
             --upstream "$GITHUB_WORKSPACE/.pilot-upstream"
             --core-stage "$RUNNER_TEMP/epg-auto/output/core-stage.json"
             --cache-dir "$RUNNER_TEMP/epg-auto/cache"
@@ -138,11 +146,25 @@ jobs:
             extension_args+=(--cache-only)
           fi
           python3 scripts/renew_public_epg_v4.py "${extension_args[@]}"
+      - name: Project released v3 independently from core
+        id: released
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          python3 scripts/renew_public_epg_v4.py --v3-only \
+            --core-stage "$RUNNER_TEMP/epg-auto/output/core-stage.json" \
+            --output-dir "$RUNNER_TEMP/epg-auto/output"
       - uses: pnpm/action-setup@v4
+        id: edition_setup
+        timeout-minutes: 3
+        continue-on-error: true
         if: (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) && inputs.cache_only != true
         with:
           version: 9.12.2
       - name: Collect fixed public Italy provider schedules
+        id: editions
+        timeout-minutes: 8
+        continue-on-error: true
         if: (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) && inputs.cache_only != true
         working-directory: supplement/backend
         run: |
@@ -172,10 +194,21 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: Report isolated collection failures on stage-only runs
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.publish_snapshot != 'publish' &&
+          (steps.released.outcome == 'failure' || steps.expanded.outcome == 'failure' ||
+           steps.edition_setup.outcome == 'failure' || steps.editions.outcome == 'failure')
+        run: exit 1
+
   publish:
     needs: collect
+    strategy:
+      fail-fast: false
+      matrix:
+        namespace: ${{ fromJSON((github.event_name == 'schedule' || inputs.provider_editions_v5 == true) && '["v3","v4","v5"]' || '["v3","v4"]') }}
     concurrency:
-      group: public-epg-expanded-v4
+      group: public-epg-expanded-${{ matrix.namespace }}
       cancel-in-progress: false
     if: >-
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
@@ -183,7 +216,15 @@ jobs:
        (github.event_name == 'workflow_dispatch' && inputs.publish_snapshot == 'publish'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      NAMESPACE: ${{ matrix.namespace }}
     steps:
+      - name: Require complete input for this namespace
+        if: needs.collect.outputs[matrix.namespace] != 'success'
+        run: |
+          echo "::error::Collection failed for $NAMESPACE"
+          exit 1
+        working-directory: .
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -202,78 +243,52 @@ jobs:
       - name: Install publisher without production credentials
         run: pnpm install --frozen-lockfile --filter @vocaltv/public-epg-publisher...
         working-directory: supplement/backend
-      - name: Validate all requested programme graphs before credentials
-        id: preflight
+      - name: Validate selected programme graph before credentials
         working-directory: supplement/backend/packages/public-epg-publisher
         env:
-          VALIDATE_PROVIDER_EDITIONS_V5: ${{ github.event_name == 'schedule' || inputs.provider_editions_v5 == true }}
-          REQUIRE_ITALY_EDITION_RECEIPTS: ${{ github.event_name == 'workflow_dispatch' && inputs.provider_editions_v5 == true && inputs.cache_only != true }}
+          REQUIRE_ITALY_EDITION_RECEIPTS: ${{ matrix.namespace == 'v5' && github.event_name == 'workflow_dispatch' && inputs.cache_only != true }}
         run: >-
           pnpm exec tsx --eval 'import { existsSync, readFileSync } from "node:fs";
           import { prepareSupplementXML } from "./src/supplement-publish.ts";
           const root = process.env.RUNNER_TEMP + "/epg-auto/output/";
-          const now = Date.now();
+          const namespace = process.env.NAMESPACE;
           const readOptional = (file) => existsSync(root + file) ? readFileSync(root + file) : undefined;
-          const expanded = { stageBytes: readFileSync(root + "stage.json"), rosterBytes: readFileSync(root + "roster.json") };
-          const results = { v3: prepareSupplementXML({ stageBytes: readFileSync(root + "released-v3-stage.json"),
-            rosterBytes: readFileSync("../../tools/public-epg-grabber-pilot/priority-candidates.json") }, "v3", now).partitionedSourceBytes,
-            v4: prepareSupplementXML(expanded, "v4", now).partitionedSourceBytes };
-          if (process.env.VALIDATE_PROVIDER_EDITIONS_V5 === "true") {
+          const input = namespace === "v3"
+            ? { stageBytes: readFileSync(root + "released-v3-stage.json"),
+                rosterBytes: readFileSync("../../tools/public-epg-grabber-pilot/priority-candidates.json") }
+            : { stageBytes: readFileSync(root + "stage.json"), rosterBytes: readFileSync(root + "roster.json") };
+          if (namespace === "v5") {
             const rakutenStageBytes = readOptional("rakuten-it.json"), plutoItalyStageBytes = readOptional("pluto-it.json");
             if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true" && (!rakutenStageBytes || !plutoItalyStageBytes))
               throw new Error("required_public_edition_receipt_missing");
-            const v5 = prepareSupplementXML({ ...expanded, rakutenStageBytes, plutoItalyStageBytes }, "v5", now);
-            if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true") {
-              for (const [provider, edition] of [["pluto.tv", "62e7fa5ab5062e0007dcf97d"], ["rakuten.tv", "bbc-series-it"]]) {
-                const parts = v5.xmlPartsBySource.get("iptv-org:grabber:" + provider);
-                if (!parts?.some((xml) => new TextDecoder().decode(xml).includes("<programme channel=\"" + "source-local:" + provider + ":it:" + edition + "\"")))
-                  throw new Error("required_public_edition_airings_missing:" + provider);
-              }
-            }
-            results.v5 = v5.partitionedSourceBytes;
+            Object.assign(input, { rakutenStageBytes, plutoItalyStageBytes });
           }
-          console.log(JSON.stringify({ allRequestedStagesValid: true, partitionedSourceBytes: results }));'
-      - name: Publish isolated expanded v4 snapshot
+          const result = prepareSupplementXML(input, namespace, Date.now());
+          if (process.env.REQUIRE_ITALY_EDITION_RECEIPTS === "true") {
+            for (const [provider, edition] of [["pluto.tv", "62e7fa5ab5062e0007dcf97d"], ["rakuten.tv", "bbc-series-it"]]) {
+              const parts = result.xmlPartsBySource.get("iptv-org:grabber:" + provider);
+              if (!parts?.some((xml) => new TextDecoder().decode(xml).includes("<programme channel=\"" + "source-local:" + provider + ":it:" + edition + "\"")))
+                throw new Error("required_public_edition_airings_missing:" + provider);
+            }
+          }
+          console.log(JSON.stringify({ namespace, partitionedSourceBytes: result.partitionedSourceBytes }));'
+      - name: Publish selected snapshot
         working-directory: supplement/backend
         run: |
-          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
-            --stage-file "$RUNNER_TEMP/epg-auto/output/stage.json" \
-            --extended-v4-roster "$RUNNER_TEMP/epg-auto/output/roster.json"
-        env:
-          EPG_PUBLISHER_R2_ACCOUNT_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCOUNT_ID }}
-          EPG_PUBLISHER_R2_BUCKET: ${{ secrets.EPG_PUBLISHER_R2_BUCKET }}
-          EPG_PUBLISHER_R2_ACCESS_KEY_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCESS_KEY_ID }}
-          EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
-
-      - name: Publish compatible v3 snapshot
-        if: >-
-          ${{ !cancelled() && steps.preflight.outcome == 'success' }}
-        working-directory: supplement/backend
-        run: |
-          pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts \
-            --stage-file "$RUNNER_TEMP/epg-auto/output/released-v3-stage.json"
-        env:
-          EPG_PUBLISHER_R2_ACCOUNT_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCOUNT_ID }}
-          EPG_PUBLISHER_R2_BUCKET: ${{ secrets.EPG_PUBLISHER_R2_BUCKET }}
-          EPG_PUBLISHER_R2_ACCESS_KEY_ID: ${{ secrets.EPG_PUBLISHER_R2_ACCESS_KEY_ID }}
-          EPG_PUBLISHER_R2_SECRET_ACCESS_KEY: ${{ secrets.EPG_PUBLISHER_R2_SECRET_ACCESS_KEY }}
-
-      - name: Publish isolated v5 provider editions
-        if: >-
-          ${{ !cancelled() && steps.preflight.outcome == 'success' &&
-          (github.event_name == 'schedule' || inputs.provider_editions_v5 == true) }}
-        working-directory: supplement/backend
-        run: |
-          args=(
-            --stage-file "$RUNNER_TEMP/epg-auto/output/stage.json"
-            --extended-v4-roster "$RUNNER_TEMP/epg-auto/output/roster.json"
-            --provider-editions-v5
-          )
-          if [ -f "$RUNNER_TEMP/epg-auto/output/rakuten-it.json" ]; then
-            args+=(--rakuten-stage-file "$RUNNER_TEMP/epg-auto/output/rakuten-it.json")
-          fi
-          if [ -f "$RUNNER_TEMP/epg-auto/output/pluto-it.json" ]; then
-            args+=(--pluto-italy-stage-file "$RUNNER_TEMP/epg-auto/output/pluto-it.json")
+          root="$RUNNER_TEMP/epg-auto/output"
+          case "$NAMESPACE" in
+            v3) args=(--stage-file "$root/released-v3-stage.json") ;;
+            v4|v5) args=(--stage-file "$root/stage.json" --extended-v4-roster "$root/roster.json") ;;
+            *) exit 1 ;;
+          esac
+          if [ "$NAMESPACE" = v5 ]; then
+            args+=(--provider-editions-v5)
+            if [ -f "$root/rakuten-it.json" ]; then
+              args+=(--rakuten-stage-file "$root/rakuten-it.json")
+            fi
+            if [ -f "$root/pluto-it.json" ]; then
+              args+=(--pluto-italy-stage-file "$root/pluto-it.json")
+            fi
           fi
           pnpm --filter @vocaltv/public-epg-publisher exec tsx src/run-supplement.ts "${args[@]}"
         env:

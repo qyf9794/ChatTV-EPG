@@ -313,7 +313,27 @@ def project_released_v3(stage, core):
     return result
 
 
-def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_clock=None, cache_only=False):
+def defer_expiring(stage, cutoff):
+    retired = {r["xmltvChannelID"] for r in stage["rows"] if date(r["windowEndUTC"]) <= cutoff}
+    if retired:
+        pending = sorted(retired.union(stage.get("deferredCandidateKeys", [])))
+        stage = {**stage, "rows": [r for r in stage["rows"] if r["xmltvChannelID"] not in retired],
+                 "deferredCandidateKeys": pending, "deferredCount": len(pending),
+                 "processedCount": stage["candidateTotal"] - len(pending), "collectionStatus": "budgeted"}
+    return stage
+
+
+def release_v3(core_stage_path, output_dir):
+    core = read_json(PRESETS / "priority-candidates.json", 2 * 1024**2)
+    stage = read_json(core_stage_path, MAX_HANDOFF_BYTES)
+    if (core["upstreamCommit"] != PIN or stage["upstreamCommit"] != PIN
+            or stage.get("collectionStatus") not in ("success", "budgeted")):
+        raise ValueError("renewal_core_stage_incomplete")
+    stage = defer_expiring(stage, datetime.now(UTC) + timedelta(minutes=30))
+    return write_json(output_dir / "released-v3-stage.json", project_released_v3(stage, core), "released_stage")
+
+
+def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_clock=None, cache_only=False, expanded_only=False):
     now = (now or datetime.now(UTC)).replace(microsecond=0)
     observed_clock = observed_clock or (lambda: datetime.now(UTC))
     core, roster, candidates, names = fixed_roster(upstream)
@@ -435,12 +455,7 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
     # Collection and handoff to the publisher take time. Retire receipts
     # near expiry from this projection only, with explicit deferred accounting.
     cutoff = observed_clock() + timedelta(minutes=30)
-    retired = {r["xmltvChannelID"] for r in stage["rows"] if date(r["windowEndUTC"]) <= cutoff}
-    if retired:
-        pending = sorted(retired.union(stage.get("deferredCandidateKeys", [])))
-        stage = {**stage, "rows": [r for r in stage["rows"] if r["xmltvChannelID"] not in retired],
-                 "deferredCandidateKeys": pending, "deferredCount": len(pending),
-                 "processedCount": stage["candidateTotal"] - len(pending), "collectionStatus": "budgeted"}
+    stage = defer_expiring(stage, cutoff)
     rows = {key: row for key, row in rows.items() if date(row["windowEndUTC"]) > cutoff}
     fresh.intersection_update(rows)
     deferred = set(stage.get("deferredCandidateKeys", []))
@@ -459,7 +474,7 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
                             "hostCooldowns": {s: until for s, until in host_cooldowns.items() if date(until) > now}}, "extended_cache")
     combined_size = write_json(output_dir / "stage.json", combined, "expanded_stage")
     write_json(output_dir / "roster.json", roster)
-    released_size = write_json(output_dir / "released-v3-stage.json", project_released_v3(stage, core), "released_stage")
+    released_size = None if expanded_only else write_json(output_dir / "released-v3-stage.json", project_released_v3(stage, core), "released_stage")
     summary = {"handoff": {"cache": cache_size, "expanded": combined_size, "released": released_size},
                "candidateTotal": total, "rows": len(combined["rows"]), "extendedRows": len(rows),
                "extendedFreshRows": len(fresh), "extendedSnapshotSkipped": len(candidates) - len(missing),
@@ -477,11 +492,22 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("upstream", "core-stage", "cache-dir", "output-dir"):
+    parser.add_argument("--upstream", type=Path)
+    parser.add_argument("--cache-dir", type=Path)
+    for arg in ("core-stage", "output-dir"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--cache-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--expanded-only", action="store_true")
+    mode.add_argument("--v3-only", action="store_true")
     args = parser.parse_args()
+    if not args.v3_only and (args.upstream is None or args.cache_dir is None):
+        parser.error("expanded collection requires --upstream and --cache-dir")
     try:
-        print(json.dumps(renew(args.upstream, args.core_stage, args.cache_dir, args.output_dir, cache_only=args.cache_only)))
+        if args.v3_only:
+            print(json.dumps(release_v3(args.core_stage, args.output_dir)))
+        else:
+            print(json.dumps(renew(args.upstream, args.core_stage, args.cache_dir, args.output_dir,
+                                   cache_only=args.cache_only, expanded_only=args.expanded_only)))
     except Exception:
         raise SystemExit("public_epg_renewal_failed")
