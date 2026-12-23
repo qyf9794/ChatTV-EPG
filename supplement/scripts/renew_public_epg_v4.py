@@ -11,6 +11,7 @@ import re
 import subprocess
 import time
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 from xml.etree import ElementTree
 
 import collect_local_epg_bulk_receipts as collector
@@ -237,6 +238,61 @@ def ordered_plan(requests, attempts, now=None):
     return sorted(unique, key=rank)
 
 
+ORANGE_SITE = "orangetv.orange.es"
+NAUTICAL_ID = "NauticalChannel.it@SD"
+
+
+def nautical(candidate):
+    return (candidate["site"] == ORANGE_SITE and candidate["siteID"] == "11128"
+            and candidate["xmltvChannelID"] == NAUTICAL_ID)
+
+
+def request_due(previous, now):
+    if previous.get("failures") == 0 and previous.get("day") != now.date().isoformat():
+        return True
+    return not previous.get("until") or date(previous["until"]) <= now
+
+
+def renewal_plan(now, missing, attempts):
+    plan = ordered_plan(extra_plan(now, missing), attempts, now)
+    if not any(nautical(c) for c in missing):
+        return plan
+    # Orange files cover eight hours of Madrid civil time. Yesterday's
+    # prefetch can rank today's live file behind a never-seen future date.
+    # Permute only eligible Orange positions, keeping every other slot fixed.
+    local = now.astimezone(ZoneInfo("Europe/Madrid"))
+    current = f"{local:%Y%m%d}-{1 + local.hour // 8}"
+    positions = [i for i, r in enumerate(plan) if r[0] == ORANGE_SITE
+                 and request_due(attempts.get(request_key(r), {}), now)]
+    ranked = sorted((plan[i] for i in positions), key=lambda r: (r[1] < current, r[1]))
+    for index, request in zip(positions, ranked):
+        plan[index] = request
+    return plan
+
+
+def extend_nautical(prior, incoming):
+    """Append only adjoining whole broadcasts, retaining the older receipt fence."""
+    count = prior["requestCount"] + incoming["requestCount"]
+    if count > 8:
+        return prior
+    end = int(date(prior["windowEndUTC"]).timestamp() * 1000)
+    cursor = max(p["endMilliseconds"] for p in prior["programmeIntervals"])
+    tail = []
+    for item in incoming["programmeIntervals"]:
+        if item["endMilliseconds"] <= cursor:
+            continue
+        if item["startMilliseconds"] != cursor or item["endMilliseconds"] > end:
+            break
+        tail.append(item)
+        cursor = item["endMilliseconds"]
+    if not tail or len(tail) + len(prior["programmeIntervals"]) > 200:
+        return prior
+    return {**prior, "programmeIntervals": prior["programmeIntervals"] + tail,
+            "requestCount": count, "responseStatusCodes": [200] * count,
+            "decodedResponseBytes": prior["decodedResponseBytes"] + incoming["decodedResponseBytes"],
+            "sourceRevision": digest((prior["sourceRevision"] + "\n" + incoming["sourceRevision"]).encode())}
+
+
 def airing_now(row, now):
     instant = now.timestamp() * 1000
     return any(p["startMilliseconds"] <= instant < p["endMilliseconds"] for p in row["programmeIntervals"])
@@ -375,7 +431,7 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
     receipts_dir.mkdir(mode=0o700, exist_ok=True)
     base_dir = output_dir / "base"
     base_dir.mkdir(mode=0o700, exist_ok=True)
-    pending = deque(ordered_plan(extra_plan(now, missing), attempts, now))
+    pending = deque(renewal_plan(now, missing, attempts))
     receipts, tried_sites, stopped, host_counts = [], set(), set(), Counter()
     requests, batch_requests, charged_bytes, response_bytes = 0, 0, 0, 0
     started = time.monotonic()
@@ -389,9 +445,8 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
         if site not in SINGLE_SITES and batch_requests >= MAX_BATCH_REQUESTS:
             continue
         previous = attempts.get(request_key(request), {})
-        negative_from_old_day = previous.get("failures") == 0 and previous.get("day") != now.date().isoformat()
         if (site in stopped or (host_cooldowns.get(site) and date(host_cooldowns[site]) > now)
-                or (not negative_from_old_day and previous.get("until") and date(previous["until"]) > now)):
+                or not request_due(previous, now)):
             continue
         cap = {"freeview.co.uk": 3 * 1024**2, "airtelxstream.in": 1024**2,
                "tvpassport.com": 512 * 1024, "gigatv.3bbtv.co.th": 512 * 1024,
@@ -459,6 +514,10 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
     base_xmltv_evidence(base_dir, candidates, now, now + timedelta(days=1), evidence)
     fresh = set()
     for candidate in candidates:
+        # A shared Orange response for a missing member must not replace a
+        # sibling that already satisfied the six-hour coverage check.
+        if candidate["site"] == ORANGE_SITE and candidate not in missing:
+            continue
         intervals, parts = evidence[(candidate["site"], candidate["siteID"])]
         if 0 < len(intervals) <= 200 and 0 < len(parts) <= 8:
             row = make_row(candidate, names[candidate["xmltvChannelID"]], intervals, parts, now)
@@ -474,9 +533,14 @@ def renew(upstream, core_stage_path, cache_dir, output_dir, now=None, observed_c
                 prior = rows.get(key)
                 if (prior and usable_row(prior, candidate, observed) and airing_now(prior, observed)
                         and not airing_now(row, observed)):
+                    if nautical(candidate):
+                        rows[key] = extend_nautical(prior, row)
                     continue
                 rows[key] = row
-                fresh.add(key)
+                # A successful HTTP response for a later slot is not evidence
+                # of a current Nautical airing. Retain it but report the gap.
+                if not nautical(candidate) or airing_now(row, observed):
+                    fresh.add(key)
     # Collection and handoff to the publisher take time. Retire receipts
     # near expiry from this projection only, with explicit deferred accounting.
     cutoff = observed_clock() + timedelta(minutes=30)
