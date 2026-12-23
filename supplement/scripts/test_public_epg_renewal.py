@@ -243,6 +243,80 @@ class RenewalTest(unittest.TestCase):
         self.assertEqual(result["extendedFreshRows"], 1)
         self.assertEqual(json.loads((self.root / "cache/extended.json").read_bytes())["schemaVersion"], 2)
 
+    def orange_candidates(self):
+        roster = json.loads((renewal.PRESETS / "expanded-candidates.json").read_bytes())
+        return sorted((c for c in roster["candidates"] if c["site"] == renewal.ORANGE_SITE),
+                      key=lambda c: c["siteID"])
+
+    def test_nautical_current_and_next_replace_only_due_orange_slots(self):
+        candidates = json.loads((renewal.PRESETS / "expanded-candidates.json").read_bytes())["candidates"]
+        for instant in ("2026-12-23T11:00:00Z", "2026-12-23T15:05:00Z", "2026-07-10T14:05:00Z"):
+            now = renewal.date(instant)
+            current = "2" if now.hour == 11 else "3"
+            requests = list(renewal.extra_plan(now, candidates))
+            active = next(r for r in requests if r[0] == renewal.ORANGE_SITE and
+                          r[1] == f"{now:%Y%m%d}-{current}")
+            attempts = {renewal.request_key(active): {"at": renewal.iso(now - timedelta(hours=9))}}
+            before = renewal.ordered_plan(requests, attempts, now)
+            after = renewal.renewal_plan(now, candidates, attempts)
+            self.assertCountEqual(before, after)
+            self.assertTrue(all(a == b or a[0] == b[0] == renewal.ORANGE_SITE for a, b in zip(before, after)))
+            orange = [r for r in after if r[0] == renewal.ORANGE_SITE]
+            self.assertNotEqual(next(r for r in before if r[0] == renewal.ORANGE_SITE), active)
+            self.assertEqual(orange[0], active)
+            self.assertGreater(orange[1][1], active[1])
+            attempts[renewal.request_key(active)].update(until=renewal.iso(now + timedelta(hours=1)), failures=1)
+            self.assertEqual(renewal.renewal_plan(now, candidates, attempts).index(active), before.index(active))
+
+    def test_nautical_contiguous_extension_keeps_cache_age_and_rejects_gaps(self):
+        _, channel = self.orange_candidates()
+        old = covered_row(channel)
+        new = covered_row(channel)
+        old["programmeIntervals"] = old["programmeIntervals"][:1]
+        new["programmeIntervals"] = new["programmeIntervals"][1:]
+        new["collectedAtUTC"] = renewal.iso(NOW + timedelta(minutes=2))
+        result = renewal.extend_nautical(old, new)
+        self.assertEqual(result["programmeIntervals"], covered_row(channel)["programmeIntervals"])
+        self.assertEqual(result["requestCount"], 2)
+        for key in ("windowStartUTC", "windowEndUTC", "collectedAtUTC"):
+            self.assertEqual(result[key], old[key])
+        new["programmeIntervals"][0]["startMilliseconds"] += 1000
+        self.assertIs(renewal.extend_nautical(old, new), old)
+
+    def test_nautical_future_only_receipt_stays_deferred_and_sibling_plan_is_unchanged(self):
+        sibling, target = self.orange_candidates()
+        plan = list(renewal.extra_plan(NOW, [sibling]))
+        attempts = {renewal.request_key(plan[0]): {"at": renewal.iso(NOW)}}
+        self.assertEqual(renewal.renewal_plan(NOW, [sibling], attempts),
+                         renewal.ordered_plan(plan, attempts, NOW))
+        future = int(NOW.timestamp() * 1000) + 12 * 3600_000
+        evidence = {(target["site"], target["siteID"]): ({(future, future + 3600_000, "Later")},
+                    {"bulk": {"digest": "b" * 64, "bytes": 100, "retrievedUTC": renewal.iso(NOW)}})}
+        with patch.object(renewal, "rows_from_receipts", return_value=(evidence, {}, {})):
+            result = self.run_probe([target], self.body_fetch([target]))
+        self.assertEqual(result["extendedFreshRows"], 0)
+        stage = json.loads((self.root / "out/stage.json").read_bytes())
+        self.assertEqual(stage["deferredCandidateKeys"], [target["xmltvChannelID"]])
+        self.assertEqual(stage["rows"][0]["programmeIntervals"][0]["title"], "Later")
+
+    def test_nautical_refresh_does_not_replace_fresh_fightbox(self):
+        sibling, target = self.orange_candidates()
+        prior = covered_row(sibling)
+        renewal.write_json(self.root / "cache/extended.json", {"schemaVersion": 2, "rows": [prior]})
+        def fetch(root, site, key, path, cap, start):
+            raw = json.dumps([{"channelExternalId": c["siteID"], "programs": [{
+                "startDate": int(start.timestamp() * 1000), "endDate": int(start.timestamp() * 1000) + 3600000,
+                "name": "New guide"}]} for c in (sibling, target)]).encode()
+            (root / f"{site}-{key}.body").write_bytes(raw)
+            return {"site": site, "key": key, "status": 200, "curlCode": 0, "bytes": len(raw),
+                    "parseable": True, "digest": renewal.digest(raw), "retrievedUTC": renewal.iso(start)}
+        with patch.object(renewal, "MAX_BATCH_REQUESTS", 1):
+            result = self.run_probe([sibling, target], fetch)
+        self.assertEqual(result["extendedRequestAttempts"], 1)
+        rows = {r["siteID"]: r for r in json.loads((self.root / "out/stage.json").read_bytes())["rows"]}
+        self.assertEqual(rows["1091"], prior)
+        self.assertEqual(rows["11128"]["programmeIntervals"][0]["title"], "New guide")
+
     def test_blue_current_batches_survive_rotation_and_still_respect_cooldown(self):
         candidates = json.loads((renewal.PRESETS / "expanded-candidates.json").read_bytes())["candidates"]
         plan = list(renewal.extra_plan(NOW, candidates))
